@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b1wxiytbp22hq" path="res://assets/scripts/distractions/platformer/Platformer.cs" id="1_platformer"]
 [ext_resource type="PackedScene" uid="uid://drciveo1tc6ml" path="res://assets/scenes/distractions/platformer/layouts/platformer_layout_00.tscn" id="2_abgnl"]
-[ext_resource type="Resource" path="res://assets/resources/distractions/platformer/platformer_layouts.tres" id="3_catalog"]
+[ext_resource type="Resource" uid="uid://biqodweh578qs" path="res://assets/resources/distractions/platformer/platformer_layouts.tres" id="3_catalog"]
 
 [node name="Platformer" type="Node" unique_id=1165743226]
 script = ExtResource("1_platformer")
