@@ -111,6 +111,17 @@ public class PlayerTesting
     }
 
 
+    // Manual _Ready() call - no SceneTree needed, the guard runs before anything else
+    [TestCase]
+    public void MissingSpriteThrows()
+    {
+        Player player = AutoFree(new Player())!;
+
+        AssertThrown(() => player._Ready())
+            .IsInstanceOf<System.NullReferenceException>()
+            .HasMessage("Player: missing required child 'AnimatedSprite2D'");
+    }
+
     // AddToGroup("player") is Goal's entire detection mechanism (see Goal.OnBodyEntered) - not
     // testable from Goal's own side without this
     [TestCase]

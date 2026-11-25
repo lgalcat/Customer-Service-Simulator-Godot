@@ -20,7 +20,7 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 
 $sensitive = @(
-    'PlayerTesting', 'PlatformerBehaviourTesting', 'ThrowPaperBallBehaviourTesting',
+    'PlayerTesting', 'PlatformerLayoutContentTesting', 'ThrowPaperBallBehaviourTesting',
     'CardTesting', 'SwatterTesting', 'SolitaireBehaviourTesting',
     'BallTesting', 'GoalTesting', 'FlyTesting', 'FlySpawnerTesting',
     'TrashCanTesting', 'FlySwatterBehaviourTesting', 'DistractionManagerTesting',

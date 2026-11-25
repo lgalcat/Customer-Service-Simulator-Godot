@@ -49,8 +49,8 @@ public partial class Platformer : Distraction
         layout.Validate();
 
         // Find Goal and bind its Action(s)
+        // No null guard: Validate() already rejects an absent Goal, and GetNode<Goal> throws on a wrong-typed one
         _goal = GetNode<Goal>("Stage/Goal");
-        if (_goal == null) { throw new NullReferenceException("Platformer: missing required child 'Stage/Goal'"); }
         _goal.Reached += Victory;
     }
 

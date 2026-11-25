@@ -20,7 +20,7 @@ cat <<'EOF'
   keyboard/mouse input on this machine during the run will cause false failures.
   Close input-generating apps and keep hands off until it finishes (~a few min).
 
-  Sensitive suites: PlayerTesting, PlatformerBehaviourTesting,
+  Sensitive suites: PlayerTesting, PlatformerLayoutContentTesting,
   ThrowPaperBallBehaviourTesting, CardTesting, SwatterTesting,
   SolitaireBehaviourTesting, BallTesting, GoalTesting, FlyTesting,
   FlySpawnerTesting, TrashCanTesting, FlySwatterBehaviourTesting,

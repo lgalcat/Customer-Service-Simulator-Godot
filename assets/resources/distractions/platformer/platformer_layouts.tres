@@ -3,11 +3,55 @@
 [ext_resource type="Script" uid="uid://bure43hgcmlp" path="res://assets/scripts/distractions/platformer/PlatformerLayoutCatalog.cs" id="1_catalog"]
 [ext_resource type="Script" uid="uid://jwo4u2gi6jio" path="res://assets/scripts/distractions/platformer/PlatformerLayoutEntry.cs" id="2_entry"]
 [ext_resource type="PackedScene" uid="uid://drciveo1tc6ml" path="res://assets/scenes/distractions/platformer/layouts/platformer_layout_00.tscn" id="3_layout_00"]
+[ext_resource type="PackedScene" uid="uid://dujdodm08y0en" path="res://assets/scenes/distractions/platformer/layouts/platformer_layout_01.tscn" id="3_tetx1"]
+[ext_resource type="PackedScene" uid="uid://da1k1ghnwx1ga" path="res://assets/scenes/distractions/platformer/layouts/platformer_layout_02.tscn" id="4_0a8i0"]
+[ext_resource type="PackedScene" uid="uid://badasde3ktfd8" path="res://assets/scenes/distractions/platformer/layouts/platformer_layout_03.tscn" id="5_es1dd"]
+[ext_resource type="PackedScene" uid="uid://bjgoomvjfq2w0" path="res://assets/scenes/distractions/platformer/layouts/platformer_layout_04.tscn" id="6_dnxvj"]
+[ext_resource type="PackedScene" uid="uid://cqobemhdrrf7h" path="res://assets/scenes/distractions/platformer/layouts/platformer_layout_05.tscn" id="7_oi4n1"]
+[ext_resource type="PackedScene" uid="uid://cyhvlo2u4c02m" path="res://assets/scenes/distractions/platformer/layouts/platformer_layout_06.tscn" id="8_0l3lb"]
 
 [sub_resource type="Resource" id="Resource_layout_00"]
 script = ExtResource("2_entry")
 Layout = ExtResource("3_layout_00")
+MinDifficulty = 2
+MaxDifficulty = 3
+
+[sub_resource type="Resource" id="Resource_5b2qq"]
+script = ExtResource("2_entry")
+Layout = ExtResource("3_tetx1")
+MaxDifficulty = 2
+metadata/_custom_type_script = "uid://jwo4u2gi6jio"
+
+[sub_resource type="Resource" id="Resource_s1n66"]
+script = ExtResource("2_entry")
+Layout = ExtResource("4_0a8i0")
+metadata/_custom_type_script = "uid://jwo4u2gi6jio"
+
+[sub_resource type="Resource" id="Resource_u61p7"]
+script = ExtResource("2_entry")
+Layout = ExtResource("5_es1dd")
+MaxDifficulty = 2
+metadata/_custom_type_script = "uid://jwo4u2gi6jio"
+
+[sub_resource type="Resource" id="Resource_ny0n3"]
+script = ExtResource("2_entry")
+Layout = ExtResource("6_dnxvj")
+MinDifficulty = 2
+MaxDifficulty = 4
+metadata/_custom_type_script = "uid://jwo4u2gi6jio"
+
+[sub_resource type="Resource" id="Resource_7mc18"]
+script = ExtResource("2_entry")
+Layout = ExtResource("7_oi4n1")
+MaxDifficulty = 2
+metadata/_custom_type_script = "uid://jwo4u2gi6jio"
+
+[sub_resource type="Resource" id="Resource_237g0"]
+script = ExtResource("2_entry")
+Layout = ExtResource("8_0l3lb")
+MaxDifficulty = 3
+metadata/_custom_type_script = "uid://jwo4u2gi6jio"
 
 [resource]
 script = ExtResource("1_catalog")
-Entries = Array[ExtResource("2_entry")]([SubResource("Resource_layout_00")])
+Entries = Array[ExtResource("2_entry")]([SubResource("Resource_layout_00"), SubResource("Resource_5b2qq"), SubResource("Resource_s1n66"), SubResource("Resource_u61p7"), SubResource("Resource_ny0n3"), SubResource("Resource_7mc18"), SubResource("Resource_237g0")])

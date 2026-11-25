@@ -25,10 +25,9 @@ public class FlySwatterLevelContentTesting
         ForEachLoadedLevel(failures, (label, flySwatter) =>
         {
             int flies = flySwatter.GetNode("Stage/FlySpawner").GetChildren().OfType<Fly>().Count();
-            if (flies < 1) { failures.Add($"{label}: no fly spawned at the start of the round"); }
-        });
+            if (flies < 1) { failures.Add($"{label}: no fly spawned at the start of the round"); }        });
 
-        AssertThat(failures).IsEmpty();
+        AssertNoFailures(failures);
     }
 
     // The tracker starts on the win score; smacking every fly the spawner will ever spawn must win
@@ -48,7 +47,7 @@ public class FlySwatterLevelContentTesting
             if (!victoryCalled) { failures.Add($"{label}: smacking all {flySpawner.MaxTotalFlies} flies doesn't win"); }
         });
 
-        AssertThat(failures).IsEmpty();
+        AssertNoFailures(failures);
     }
 
     // The roll checks every entry whatever the difficulty, so one pick checks the whole saved catalog: an empty slot,
@@ -75,6 +74,14 @@ public class FlySwatterLevelContentTesting
         AssertThat(flySwatter.LevelOverride)
             .OverrideFailureMessage($"fly_swatter.tscn is saved with LevelOverride = '{flySwatter.LevelOverride?.ResourcePath}'; clear it")
             .IsNull();
+    }
+
+    // A plain IsEmpty() only reports the list's size; this lists every "<level>: <reason>" in the failure
+    private static void AssertNoFailures(List<string> failures)
+    {
+        AssertThat(failures)
+            .OverrideFailureMessage($"{failures.Count} level failure(s):\n{string.Join("\n", failures)}")
+            .IsEmpty();
     }
 
     private static FlySwatterLevelCatalog? SavedCatalog()

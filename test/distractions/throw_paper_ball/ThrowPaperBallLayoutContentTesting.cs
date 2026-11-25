@@ -34,7 +34,7 @@ public class ThrowPaperBallLayoutContentTesting
             finally { throwPaperBall.Free(); }
         }
 
-        AssertThat(failures).IsEmpty();
+        AssertNoFailures(failures);
     }
 
     // Reads both values off the components' real Timer children, so it tracks whatever ends up driving them
@@ -50,7 +50,7 @@ public class ThrowPaperBallLayoutContentTesting
             if (lifeTime - winTime < MinimumTimerMargin) { failures.Add($"{layout}: ball lifetime {lifeTime} s leaves less than {MinimumTimerMargin} s past the win time {winTime} s"); }
         });
 
-        AssertThat(failures).IsEmpty();
+        AssertNoFailures(failures);
     }
 
     // Win area and body opening must fit the ball with margin, measured on the placed nodes (global scale), so a
@@ -74,7 +74,7 @@ public class ThrowPaperBallLayoutContentTesting
             if (openingWidth < required) { failures.Add($"{layout}: body opening {openingWidth} px is narrower than {required} px"); }
         });
 
-        AssertThat(failures).IsEmpty();
+        AssertNoFailures(failures);
     }
 
     // A movement the layout authors must actually run. Both failures only log, leaving the can static:
@@ -107,7 +107,7 @@ public class ThrowPaperBallLayoutContentTesting
             }
         }
 
-        AssertThat(failures).IsEmpty();
+        AssertNoFailures(failures);
     }
 
     // The roll checks every entry whatever the difficulty, so one pick checks the whole saved catalog: an empty slot,
@@ -137,6 +137,14 @@ public class ThrowPaperBallLayoutContentTesting
         AssertThat(throwPaperBall.LayoutOverride)
             .OverrideFailureMessage($"throw_paper_ball.tscn is saved with LayoutOverride = '{throwPaperBall.LayoutOverride?.ResourcePath}'; clear it")
             .IsNull();
+    }
+
+    // A plain IsEmpty() only reports the list's size; this lists every "<layout>: <reason>" in the failure
+    private static void AssertNoFailures(List<string> failures)
+    {
+        AssertThat(failures)
+            .OverrideFailureMessage($"{failures.Count} layout failure(s):\n{string.Join("\n", failures)}")
+            .IsEmpty();
     }
 
     // The catalog's layouts plus the authored Stage's scene, each once, as the shell is saved
