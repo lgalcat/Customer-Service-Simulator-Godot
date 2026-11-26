@@ -1,9 +1,9 @@
 [gd_resource type="TileSet" format=3 uid="uid://bvtp20yjrt6fp"]
 
-[ext_resource type="Texture2D" uid="uid://cs378q6e077y6" path="res://assets/textures/distractions/minesweeper/minesweeper_tiles_wip.png" id="1_atlas"]
+[ext_resource type="Texture2D" uid="uid://dhai5rq8ncphx" path="res://assets/textures/distractions/minesweeper/minesweeper_tiles_v1.png" id="1_hvbau"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tiles"]
-texture = ExtResource("1_atlas")
+texture = ExtResource("1_hvbau")
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0

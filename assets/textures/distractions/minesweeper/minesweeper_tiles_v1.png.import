@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cs378q6e077y6"
-path="res://.godot/imported/minesweeper_tiles_wip.png-e1634075abefb421c90443c0f92b13b0.ctex"
+uid="uid://dhai5rq8ncphx"
+path="res://.godot/imported/minesweeper_tiles_v1.png-f2d940b44f00c8cbbc328546112040f1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/distractions/minesweeper/minesweeper_tiles_wip.png"
-dest_files=["res://.godot/imported/minesweeper_tiles_wip.png-e1634075abefb421c90443c0f92b13b0.ctex"]
+source_file="res://assets/textures/distractions/minesweeper/minesweeper_tiles_v1.png"
+dest_files=["res://.godot/imported/minesweeper_tiles_v1.png-f2d940b44f00c8cbbc328546112040f1.ctex"]
 
 [params]
 

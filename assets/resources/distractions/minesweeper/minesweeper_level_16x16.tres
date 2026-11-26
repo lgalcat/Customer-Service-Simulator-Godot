@@ -1,10 +1,10 @@
-[gd_resource type="Resource" script_class="MinesweeperLevel" format=3]
+[gd_resource type="Resource" script_class="MinesweeperLevel" format=3 uid="uid://dvck2nbcbuwmw"]
 
-[ext_resource type="Script" path="res://assets/scripts/distractions/minesweeper/MinesweeperLevel.cs" id="1_level"]
+[ext_resource type="Script" uid="uid://clt7x830s4pla" path="res://assets/scripts/distractions/minesweeper/MinesweeperLevel.cs" id="1_level"]
 
 [resource]
 script = ExtResource("1_level")
 Width = 16
 Height = 16
-MinMines = 40
-MaxMines = 50
+MinMines = 32
+MaxMines = 46
