@@ -169,4 +169,36 @@ public class DistractionSystemIntegrationTesting
 
         AssertThat(probe.Presses).IsEqual(1);
     }
+
+    // ---- Clicks reaching a hosted minigame under real input ----
+    //
+    // Minesweeper reads clicks in its board's _UnhandledInput, after the GUI stage, so a real click only lands if it
+    // travels through the hosted SubViewport and past every Control in the minigame's scene. Which Controls lie over
+    // the board is MinesweeperLevelContentTesting's scene check; this is the end-to-end proof
+
+    [TestCase]
+    public async Task RealClickRevealsACellOfAHostedMinesweeper()
+    {
+        using ISceneRunner runner = ISceneRunner.Load(ManagerPath, true, true);
+        var manager = (DistractionManager)runner.Scene()!;
+        Control overlay = manager.GetNode<Control>("Overlay");
+        manager.RequestDistraction(DistractionType.Minesweeper, 1);
+        // Parks the pointer and lets frames pass, so the centring has laid the window out
+        runner.SimulateMouseMove(new Vector2(-100, -100));
+        await runner.AwaitMillis(150);
+        Control window = (Control)overlay.GetChild(0);
+        MinesweeperBoard board = FindHostedDistraction(overlay).GetNode<MinesweeperBoard>("Stage/Board");
+        MinesweeperField field = board.Field!;
+        Vector2I cell = Enumerable.Range(0, field.Width * field.Height)
+            .Select(i => new Vector2I(i % field.Width, i / field.Width))
+            .First(c => !field.IsMine(c));
+        Vector2I tile = board.TileSet.TileSize;
+        // The cell's centre in the SubViewport, which the window shows at 1:1 from its top-left corner
+        Vector2 inWindow = board.GetGlobalTransformWithCanvas() * new Vector2((cell.X + 0.5f) * tile.X, (cell.Y + 0.5f) * tile.Y);
+        AssertThat(field.GetState(cell)).IsEqual(MinesweeperField.CellState.Hidden);
+
+        await PressAt(runner, window.GetGlobalRect().Position + inWindow);
+
+        AssertThat(field.GetState(cell)).IsEqual(MinesweeperField.CellState.Revealed);
+    }
 }

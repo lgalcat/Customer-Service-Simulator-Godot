@@ -2,12 +2,14 @@
 
 [ext_resource type="Script" uid="uid://kssopmq10uye" path="res://assets/scripts/distractions/minesweeper/Minesweeper.cs" id="1_root"]
 [ext_resource type="Script" uid="uid://1xpcnlksyvlq" path="res://assets/scripts/distractions/minesweeper/MinesweeperBoard.cs" id="2_board"]
+[ext_resource type="Texture2D" uid="uid://bik0qbv5k521w" path="res://assets/textures/distractions/minesweeper/minesweeper_flag_v1.png" id="3_pr4tf"]
 [ext_resource type="TileSet" uid="uid://bvtp20yjrt6fp" path="res://assets/resources/distractions/minesweeper/minesweeper_tiles_wip.tres" id="3_tiles"]
 [ext_resource type="Resource" uid="uid://cywlu6mre4tp3" path="res://assets/resources/distractions/minesweeper/minesweeper_levels.tres" id="4_levels"]
 
 [node name="Minesweeper" type="Node" unique_id=1584818851]
 script = ExtResource("1_root")
 _levelCatalog = ExtResource("4_levels")
+_detonationDelay = 1.0
 
 [node name="Stage" type="Node2D" parent="." unique_id=1106329376]
 position = Vector2(80, 88)
@@ -27,6 +29,14 @@ offset_right = 72.0
 offset_bottom = -68.0
 theme_override_font_sizes/font_size = 12
 text = "10"
+
+[node name="FlagIcon" type="TextureRect" parent="Stage/MinesCounter" unique_id=537688663]
+layout_mode = 0
+offset_left = 12.0
+offset_right = 28.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("3_pr4tf")
 
 [node name="Board" type="TileMapLayer" parent="Stage" unique_id=947364896]
 position = Vector2(-72, -64)
