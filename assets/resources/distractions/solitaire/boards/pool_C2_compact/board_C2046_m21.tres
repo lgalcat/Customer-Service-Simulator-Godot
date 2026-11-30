@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SolitaireBoard" format=3]
+
+[ext_resource type="Script" path="res://assets/scripts/distractions/solitaire/SolitaireBoard.cs" id="1_board"]
+
+[resource]
+script = ExtResource("1_board")
+Tableau1 = "10S | QS"
+Tableau2 = "QC KC KH | KS"
+Tableau3 = "JS KD JD | QD"
+Tableau6 = "10C JC 10H | QH"
+HeartsHeight = 9
+DiamondsHeight = 10
+ClubsHeight = 9
+SpadesHeight = 9
+Waste = "JH"
