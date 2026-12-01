@@ -12,7 +12,8 @@ public enum Suit { Hearts, Diamonds, Clubs, Spades }
 /// </summary>
 public partial class Card : Area2D
 {
-    private enum CardState { err, idle, dragging }
+    // moving: gliding into place after a fast move - already committed to its new pile, but not yet interactive
+    private enum CardState { err, idle, dragging, moving }
 
     /// <summary>
     /// Suit of this card.
@@ -43,9 +44,19 @@ public partial class Card : Area2D
     // Column/row into the card atlas' back design - fixed regardless of this card's actual suit/rank
     private static readonly Vector2I _faceDownFrame = new Vector2I(13, 1);
 
+    // Draw order lift for the sprite while it glides, so it passes over neighbouring piles' cards
+    private const int FlightZIndex = 10;
+
+    // Duration of a fast move's glide from the card's old spot into its foundation
+    [Export] private float _fastMoveSeconds = 0.15f;
+
     private CardState _state = CardState.err;
     private Node2D _dragLayer = null!;
     private Sprite2D _sprite = null!;
+
+    // Where CardSprite rests relative to this card; a fast move's glide always ends here
+    private Vector2 _spriteRestPosition;
+    private Tween? _flightTween;
 
     // Captured at pickup: how far the cursor was from this card, and how far each run member was from this card
     private Vector2 _grabOffset;
@@ -94,6 +105,7 @@ public partial class Card : Area2D
 
         _sprite = GetNode<Sprite2D>("CardSprite");
         if (_sprite == null) { throw new NullReferenceException("Card: missing required child 'CardSprite'"); }
+        _spriteRestPosition = _sprite.Position;
         UpdateSpriteFrame();
 
         // Only pointer-picking is used on this Area2D, not physics overlap detection
@@ -118,13 +130,77 @@ public partial class Card : Area2D
         _sprite.FrameCoords = IsFaceUp ? new Vector2I(Rank - 1, (int)CardSuit) : _faceDownFrame;
     }
 
-    // Logic to detect pickup attempts via built-in events
+    // Logic to detect pickup (left button) and fast move (right press) attempts via built-in events
     private void OnInputEvent(Node viewport, InputEvent @event, long shapeIdx)
     {
-        if (@event is not InputEventMouseButton mouseButton || mouseButton.ButtonIndex != MouseButton.Left) { return; }
+        if (@event is not InputEventMouseButton mouseButton) { return; }
 
-        if (mouseButton.Pressed) { TryPickUp(); }
-        else { Release(); }
+        if (mouseButton.ButtonIndex == MouseButton.Left)
+        {
+            if (mouseButton.Pressed) { TryPickUp(); }
+            else { Release(); }
+        }
+        else if (mouseButton.ButtonIndex == MouseButton.Right && mouseButton.Pressed)
+        {
+            TryFastMove();
+        }
+    }
+
+    // Sends this card straight to the foundation that accepts it - a shortcut for exactly the single-card drag
+    // the player could make instead, so it only ever applies to a free card (face-up, on top of its pile:
+    // a tableau top or the waste top) and never adds a move the rules don't already allow
+    private void TryFastMove()
+    {
+        if (_state != CardState.idle || !IsFaceUp || CurrentPile == null) { return; }
+
+        IReadOnlyList<Card> run = CurrentPile.GetMovableRun(this);
+        if (run.Count != 1) { return; }
+
+        FoundationPile? target = FindAcceptingFoundation(run);
+        if (target == null) { return; }
+
+        // Committed at once, only the visuals lag: chained fast moves down a suit are accepted while the
+        // previous card is still gliding, since the foundation's TopCard is already up to date
+        Vector2 spriteStart = _sprite.GlobalPosition;
+        Pile source = CurrentPile;
+        source.RemoveCards(run);
+        target.AddCards(run);
+
+        PlayFlightFrom(spriteStart);
+    }
+
+    // Foundations are fixed by suit, so at most one can ever accept a given card
+    private FoundationPile? FindAcceptingFoundation(IReadOnlyList<Card> run)
+    {
+        foreach (Node node in GetTree().GetNodesInGroup("piles"))
+        {
+            if (node is FoundationPile foundation && foundation != CurrentPile && foundation.CanAccept(run)) { return foundation; }
+        }
+        return null;
+    }
+
+    // Glides only the sprite from its old global spot back to rest: this Area2D (and its hitbox) already sits in
+    // its new slot, so picking stays truthful and a later Pile.RepositionAll() can't fight the animation
+    private void PlayFlightFrom(Vector2 spriteGlobalStart)
+    {
+        _flightTween?.Kill();
+        _state = CardState.moving;
+        _sprite.GlobalPosition = spriteGlobalStart;
+        _sprite.ZIndex = FlightZIndex;
+
+        _flightTween = CreateTween();
+        _flightTween.TweenProperty(_sprite, "position", _spriteRestPosition, _fastMoveSeconds)
+            .SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
+        _flightTween.TweenCallback(Callable.From(Land));
+    }
+
+    // End of a fast move's glide: back to normal draw order and interactivity
+    private void Land()
+    {
+        _sprite.Position = _spriteRestPosition;
+        _sprite.ZIndex = 0;
+        _flightTween = null;
+        _state = CardState.idle;
     }
 
     // Check all conditions to validate an attempt to move this card

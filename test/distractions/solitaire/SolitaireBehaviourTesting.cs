@@ -42,9 +42,11 @@ public class SolitaireBehaviourTesting : DistractionTesting
     // Setup() builds (which never enters a live tree). Setup() is the hosting factory's job at
     // runtime; call it before tree entry (the runner enters the tree on Load), since _Ready() no
     // longer does.
-    private static ISceneRunner LoadRunner(out Solitaire solitaire)
+    // A board, when given, is set as this instance's BoardOverride only (never saved)
+    private static ISceneRunner LoadRunner(out Solitaire solitaire, SolitaireBoard? board = null)
     {
         solitaire = GD.Load<PackedScene>(ScenePath).Instantiate<Solitaire>();
+        if (board != null) { solitaire.BoardOverride = board; }
         solitaire.Setup(1);
         return ISceneRunner.Load(solitaire, true, true);
     }
@@ -203,6 +205,27 @@ public class SolitaireBehaviourTesting : DistractionTesting
 
         GetFoundation(solitaire, suits[requiredToWin - 1]).AddCards(new List<Card> { BuildKingCard(dragLayer, suits[requiredToWin - 1]) });
 
+        AssertThat(victoryCount).IsEqual(1);
+    }
+
+    // Rule: the victory lap's last card can be fast-moved, and that wins at once. A real right click through real
+    // picking on the real scene - the only case covering card.tscn's input path and Solitaire's win wiring for a
+    // fast move (CardFastMoveTesting covers the rules over hand-built cards)
+    [TestCase]
+    public async Task RealRightClickFastMovesTheLastKingAndWins()
+    {
+        var board = new SolitaireBoard { Tableau0 = "KS", HeartsHeight = 13, DiamondsHeight = 13, ClubsHeight = 13, SpadesHeight = 12 };
+        using ISceneRunner runner = LoadRunner(out Solitaire solitaire, board);
+        int victoryCount = 0;
+        solitaire.OnVictory = () => { victoryCount++; };
+        Card king = solitaire.GetNode<TableauPile>("Stage/TableauPiles/TableauPile0").TopCard!;
+
+        runner.SimulateMouseMove(king.GlobalPosition);
+        await runner.SimulateFrames(2);
+        runner.SimulateMouseButtonPressed(MouseButton.Right);
+        await runner.SimulateFrames(2);
+
+        AssertThat(king.CurrentPile).IsSame(GetFoundation(solitaire, Suit.Spades));
         AssertThat(victoryCount).IsEqual(1);
     }
 

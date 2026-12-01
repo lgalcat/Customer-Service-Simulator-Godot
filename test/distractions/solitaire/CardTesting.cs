@@ -109,20 +109,12 @@ public class CardTesting
         AssertThat(Card.IsRed(Suit.Spades)).IsFalse();
     }
 
+    // Not tested: TryPickUp's CurrentPile == null guard. A card outside any pile never happens in play, and an
+    // exception thrown from a C# += handler on an engine signal is only logged, so with the guard removed the
+    // outcome is the same (verified by mutation 2026-12-01). The guard stays in Card as defensive code.
+
     // Rejection guards short-circuit before the one GetGlobalMousePosition() call, so this can run
     // without a live SceneTree - manual _Ready() call needed to wire OnInputEvent (no tree to auto-call it)
-    [TestCase]
-    public void PickUpIsRejectedWhenNotAssignedToAPile()
-    {
-        var dragLayer = AutoFree(new Node2D())!;
-        Card card = AutoFree(BuildCard(Suit.Hearts, 7, true, dragLayer))!;
-        card._Ready();
-
-        EmitClick(card, true);
-
-        AssertThat(card.GetParent()).IsNull();
-    }
-
     // Rule: a covered (face-down) card can never be picked up
     [TestCase]
     public void PickUpIsRejectedWhenCardIsFaceDown()
