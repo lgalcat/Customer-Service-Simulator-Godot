@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SnakeLevel" format=3]
+
+[ext_resource type="Script" path="res://assets/scripts/distractions/snake/SnakeLevel.cs" id="1_level"]
+
+[resource]
+script = ExtResource("1_level")
+Width = 12
+Height = 9
+StartLength = 4
+Fruits = 4
+StepsPerSecond = 6.0

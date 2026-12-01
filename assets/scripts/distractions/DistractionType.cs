@@ -8,4 +8,5 @@ public enum DistractionType
     Solitaire,
     Platformer,
     Minesweeper,
+    Snake,
 }

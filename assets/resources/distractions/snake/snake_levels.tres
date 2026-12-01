@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="SnakeLevelCatalog" format=3 uid="uid://csl2g1ctcmnbw"]
+
+[ext_resource type="Script" uid="uid://idb5lyxoug6j" path="res://assets/scripts/distractions/snake/SnakeLevelCatalog.cs" id="1_catalog"]
+[ext_resource type="Script" uid="uid://d4l1kg6x0cf1f" path="res://assets/scripts/distractions/snake/SnakeLevelEntry.cs" id="2_entry"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/snake/snake_level_small.tres" id="3_small"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/snake/snake_level_standard.tres" id="4_standard"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/snake/snake_level_fast.tres" id="5_fast"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/snake/snake_level_large.tres" id="6_large"]
+
+[sub_resource type="Resource" id="Resource_small"]
+script = ExtResource("2_entry")
+Level = ExtResource("3_small")
+MaxDifficulty = 2
+
+[sub_resource type="Resource" id="Resource_standard"]
+script = ExtResource("2_entry")
+Level = ExtResource("4_standard")
+MaxDifficulty = 4
+
+[sub_resource type="Resource" id="Resource_fast"]
+script = ExtResource("2_entry")
+Level = ExtResource("5_fast")
+MinDifficulty = 3
+MaxDifficulty = 5
+
+[sub_resource type="Resource" id="Resource_large"]
+script = ExtResource("2_entry")
+Level = ExtResource("6_large")
+MinDifficulty = 5
+MaxDifficulty = 6
+
+[resource]
+script = ExtResource("1_catalog")
+Entries = Array[ExtResource("2_entry")]([SubResource("Resource_small"), SubResource("Resource_standard"), SubResource("Resource_fast"), SubResource("Resource_large")])

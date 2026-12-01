@@ -1,0 +1,14 @@
+[gd_resource type="TileSet" format=3 uid="uid://kg50oi6q7531"]
+
+[ext_resource type="Texture2D" uid="uid://baep5l7pd71a8" path="res://assets/textures/distractions/snake/snake_tiles_wip.png" id="1_tiles"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tiles"]
+texture = ExtResource("1_tiles")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+
+[resource]
+sources/0 = SubResource("TileSetAtlasSource_tiles")

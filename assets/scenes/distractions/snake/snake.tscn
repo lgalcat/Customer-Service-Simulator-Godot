@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://c0t3hycj36n6w"]
+
+[ext_resource type="Script" uid="uid://cunbusotudf6e" path="res://assets/scripts/distractions/snake/Snake.cs" id="1_root"]
+[ext_resource type="Script" uid="uid://dca3gwi2vrdf6" path="res://assets/scripts/distractions/snake/SnakeBoard.cs" id="2_board"]
+[ext_resource type="TileSet" uid="uid://kg50oi6q7531" path="res://assets/resources/distractions/snake/snake_tiles_wip.tres" id="3_tiles"]
+[ext_resource type="Resource" uid="uid://csl2g1ctcmnbw" path="res://assets/resources/distractions/snake/snake_levels.tres" id="4_levels"]
+
+[node name="Snake" type="Node" unique_id=479412699]
+script = ExtResource("1_root")
+_levelCatalog = ExtResource("4_levels")
+
+[node name="Stage" type="Node2D" parent="." unique_id=144706180]
+position = Vector2(136, 112)
+
+[node name="Background" type="ColorRect" parent="Stage" unique_id=1353497576]
+offset_left = -136.0
+offset_top = -112.0
+offset_right = 136.0
+offset_bottom = 112.0
+mouse_filter = 2
+color = Color(0.2, 0.25, 0.21, 1)
+
+[node name="FruitCounter" type="Label" parent="Stage" unique_id=1010248680]
+offset_left = -128.0
+offset_top = -104.0
+offset_right = 128.0
+offset_bottom = -88.0
+theme_override_font_sizes/font_size = 12
+text = "5"
+
+[node name="StartHint" type="Label" parent="Stage" unique_id=641965355]
+offset_left = -128.0
+offset_top = -104.0
+offset_right = 128.0
+offset_bottom = -88.0
+theme_override_font_sizes/font_size = 12
+text = "Arrows / WASD to start"
+horizontal_alignment = 2
+
+[node name="Board" type="TileMapLayer" parent="Stage" unique_id=807930775]
+position = Vector2(-128, -88)
+tile_set = ExtResource("3_tiles")
+script = ExtResource("2_board")

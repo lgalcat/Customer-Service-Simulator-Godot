@@ -51,6 +51,7 @@ public class DistractionFactory
             { DistractionType.Solitaire, GD.Load<PackedScene>("res://assets/scenes/distractions/solitaire/solitaire.tscn") },
             { DistractionType.Platformer, GD.Load<PackedScene>("res://assets/scenes/distractions/platformer/platformer.tscn") },
             { DistractionType.Minesweeper, GD.Load<PackedScene>("res://assets/scenes/distractions/minesweeper/minesweeper.tscn") },
+            { DistractionType.Snake, GD.Load<PackedScene>("res://assets/scenes/distractions/snake/snake.tscn") },
         };
         return new DistractionFactory(scenes);
     }
