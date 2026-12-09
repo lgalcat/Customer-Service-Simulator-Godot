@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://crvy5uqrukhyx"]
 
 [ext_resource type="PackedScene" uid="uid://ctcb2y3xu2u8s" path="res://assets/scenes/distractions/solitaire/card.tscn" id="2_fsgdk"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_C1_fair/board_C1022_m22.tres" id="2_ox466"]
 [ext_resource type="Script" uid="uid://b87o2bky6ber7" path="res://assets/scripts/distractions/solitaire/Solitaire.cs" id="2_solitaire"]
 [ext_resource type="Texture2D" uid="uid://bgt8futvfwq5l" path="res://assets/textures/distractions/solitaire/placeholder_background_410x240.png" id="2_xybw0"]
 [ext_resource type="Texture2D" uid="uid://d3tu2mfi87e0q" path="res://assets/textures/distractions/solitaire/card_pile_tilemap_wip2.png" id="3_kende"]
@@ -8,6 +9,9 @@
 [ext_resource type="Script" uid="uid://dol805c3xocns" path="res://assets/scripts/distractions/solitaire/FoundationPile.cs" id="5_30xke"]
 [ext_resource type="Script" uid="uid://cpk4ci35bwesi" path="res://assets/scripts/distractions/solitaire/StockPile.cs" id="6_fsgdk"]
 [ext_resource type="Script" uid="uid://cew8cpv6ies27" path="res://assets/scripts/distractions/solitaire/WastePile.cs" id="7_30xke"]
+[ext_resource type="AudioStream" uid="uid://btmh3ujdib6gk" path="res://assets/audio/distractions/solitaire/card_waste_wip.wav" id="9_7adye"]
+[ext_resource type="AudioStream" uid="uid://bw6bjhb102nrb" path="res://assets/audio/distractions/solitaire/card_draw_wip.wav" id="11_7adye"]
+[ext_resource type="AudioStream" uid="uid://dbwvp4myyin5" path="res://assets/audio/distractions/solitaire/card_place_wip.wav" id="12_iycgt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lveow"]
 size = Vector2(40, 60)
@@ -15,6 +19,7 @@ size = Vector2(40, 60)
 [node name="Solitaire" type="Node" unique_id=1042936534]
 script = ExtResource("2_solitaire")
 _randomizeDeal = true
+BoardOverride = ExtResource("2_ox466")
 _cardScene = ExtResource("2_fsgdk")
 
 [node name="Stage" type="Node2D" parent="." unique_id=165803047]
@@ -137,6 +142,11 @@ monitorable = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Stage/StockPile/ClickZone" unique_id=549880143]
 shape = SubResource("RectangleShape2D_lveow")
 
+[node name="DrewSfx" type="AudioStreamPlayer" parent="Stage/StockPile" unique_id=228919750]
+stream = ExtResource("9_7adye")
+volume_db = -12.0
+max_polyphony = 2
+
 [node name="WastePile" type="Node2D" parent="Stage" unique_id=61238889 groups=["piles"]]
 position = Vector2(-116, -77)
 script = ExtResource("7_30xke")
@@ -146,3 +156,16 @@ texture = ExtResource("3_kende")
 hframes = 5
 
 [node name="DragLayer" type="Node2D" parent="Stage" unique_id=85728007]
+
+[node name="CardPickedUpSfx" type="AudioStreamPlayer" parent="." unique_id=824432126]
+stream = ExtResource("11_7adye")
+volume_db = -10.0
+
+[node name="CardPlacedSfx" type="AudioStreamPlayer" parent="." unique_id=1081928973]
+stream = ExtResource("12_iycgt")
+volume_db = -10.0
+max_polyphony = 3
+
+[connection signal="CardPickedUp" from="." to="CardPickedUpSfx" method="play"]
+[connection signal="CardPlaced" from="." to="CardPlacedSfx" method="play"]
+[connection signal="Drew" from="Stage/StockPile" to="Stage/StockPile/DrewSfx" method="play"]

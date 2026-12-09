@@ -1,29 +1,37 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://tby3byr2xfep"]
 
-[ext_resource type="Script" path="res://assets/scripts/distractions/throw_paper_ball/TrashCan.cs" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/textures/distractions/throw_paper_ball/trash_can_wip2.png" id="2_texture"]
+[ext_resource type="Script" uid="uid://di3ybi0dhfft1" path="res://assets/scripts/distractions/throw_paper_ball/TrashCan.cs" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://cudnpgv2l8h2s" path="res://assets/textures/distractions/throw_paper_ball/trash_can_wip2.png" id="2_texture"]
+[ext_resource type="AudioStream" uid="uid://cu2w7rqhpgyqk" path="res://assets/audio/tap.wav" id="3_tap"]
 
-[node name="TrashCan" type="Node2D"]
+[node name="TrashCan" type="Node2D" unique_id=959734360]
 script = ExtResource("1_script")
 
-[node name="TrashCanSprite" type="Sprite2D" parent="."]
+[node name="TrashCanSprite" type="Sprite2D" parent="." unique_id=115689291]
 texture = ExtResource("2_texture")
 
-[node name="TrashCanBody" type="AnimatableBody2D" parent="."]
+[node name="TrashCanBody" type="AnimatableBody2D" parent="." unique_id=1270755871]
 sync_to_physics = false
 
-[node name="TrashCanShape" type="CollisionPolygon2D" parent="TrashCanBody"]
+[node name="TrashCanShape" type="CollisionPolygon2D" parent="TrashCanBody" unique_id=269738069]
 polygon = PackedVector2Array(-26, -29, -19, 35, 19, 35, 26, -29, 23, -29, 16, 30, -16, 30, -23, -29)
 
-[node name="EdgeA" type="Marker2D" parent="TrashCanBody"]
+[node name="EdgeA" type="Marker2D" parent="TrashCanBody" unique_id=1901474409]
 position = Vector2(-23, -29)
 
-[node name="EdgeB" type="Marker2D" parent="TrashCanBody"]
+[node name="EdgeB" type="Marker2D" parent="TrashCanBody" unique_id=503736432]
 position = Vector2(23, -29)
 
-[node name="TrashCanInside" type="Area2D" parent="."]
+[node name="TrashCanInside" type="Area2D" parent="." unique_id=786941405]
 gravity_space_override = 1
 gravity = 180.0
 
-[node name="TrashInsideArea" type="CollisionPolygon2D" parent="TrashCanInside"]
+[node name="TrashInsideArea" type="CollisionPolygon2D" parent="TrashCanInside" unique_id=220416256]
 polygon = PackedVector2Array(-22, -24, -16, 30, 16, 30, 22, -24)
+
+[node name="BallEnteredCanSfx" type="AudioStreamPlayer" parent="." unique_id=69139455]
+editor_description = "// [2-12-2026] Pending import of good match for usecase"
+stream = ExtResource("3_tap")
+max_polyphony = 2
+
+[connection signal="BallEnteredCan" from="." to="BallEnteredCanSfx" method="play"]

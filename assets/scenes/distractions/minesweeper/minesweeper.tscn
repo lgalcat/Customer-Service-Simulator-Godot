@@ -5,6 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://bik0qbv5k521w" path="res://assets/textures/distractions/minesweeper/minesweeper_flag_v1.png" id="3_pr4tf"]
 [ext_resource type="TileSet" uid="uid://bvtp20yjrt6fp" path="res://assets/resources/distractions/minesweeper/minesweeper_tiles_wip.tres" id="3_tiles"]
 [ext_resource type="Resource" uid="uid://cywlu6mre4tp3" path="res://assets/resources/distractions/minesweeper/minesweeper_levels.tres" id="4_levels"]
+[ext_resource type="AudioStream" uid="uid://cty7y50kapjby" path="res://assets/audio/distractions/minesweeper/cell_open_wip.wav" id="6_j8cvj"]
+[ext_resource type="AudioStream" uid="uid://qle4gnicxftk" path="res://assets/audio/distractions/minesweeper/flag_place_wip.wav" id="7_yo5je"]
+[ext_resource type="AudioStream" uid="uid://dupufqu2bnic3" path="res://assets/audio/distractions/minesweeper/explosion_wip.wav" id="8_v2lq2"]
 
 [node name="Minesweeper" type="Node" unique_id=1584818851]
 script = ExtResource("1_root")
@@ -42,3 +45,27 @@ texture = ExtResource("3_pr4tf")
 position = Vector2(-72, -64)
 tile_set = ExtResource("3_tiles")
 script = ExtResource("2_board")
+
+[node name="CellsRevealedSfx" type="AudioStreamPlayer" parent="Stage/Board" unique_id=2080796450]
+stream = ExtResource("6_j8cvj")
+volume_db = -15.0
+max_polyphony = 2
+
+[node name="FlagPlacedSfx" type="AudioStreamPlayer" parent="Stage/Board" unique_id=89105339]
+stream = ExtResource("7_yo5je")
+volume_db = -15.0
+max_polyphony = 2
+
+[node name="FlagRemovedSfx" type="AudioStreamPlayer" parent="Stage/Board" unique_id=536915762]
+stream = ExtResource("7_yo5je")
+volume_db = -15.0
+max_polyphony = 2
+
+[node name="MineExplodedSfx" type="AudioStreamPlayer" parent="Stage/Board" unique_id=650786846]
+stream = ExtResource("8_v2lq2")
+volume_db = -25.0
+
+[connection signal="CellsRevealed" from="Stage/Board" to="Stage/Board/CellsRevealedSfx" method="play"]
+[connection signal="FlagPlaced" from="Stage/Board" to="Stage/Board/FlagPlacedSfx" method="play"]
+[connection signal="FlagRemoved" from="Stage/Board" to="Stage/Board/FlagRemovedSfx" method="play"]
+[connection signal="MineExploded" from="Stage/Board" to="Stage/Board/MineExplodedSfx" method="play"]

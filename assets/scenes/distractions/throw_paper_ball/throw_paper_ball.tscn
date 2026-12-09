@@ -3,9 +3,32 @@
 [ext_resource type="Script" uid="uid://hadrogx85gx4" path="res://assets/scripts/distractions/throw_paper_ball/ThrowPaperBall.cs" id="1_dtqkm"]
 [ext_resource type="PackedScene" uid="uid://b5db5p0w1oaxw" path="res://assets/scenes/distractions/throw_paper_ball/layouts/throw_paper_ball_layout_00.tscn" id="2_layout"]
 [ext_resource type="Resource" uid="uid://cr7lawylgchct" path="res://assets/resources/distractions/throw_paper_ball/throw_paper_ball_layouts.tres" id="3_catalog"]
+[ext_resource type="AudioStream" uid="uid://nmbiv6nthe23" path="res://assets/audio/distractions/throw_paper_ball/blip_wip.wav" id="4_33pyq"]
+[ext_resource type="AudioStream" uid="uid://gejhp11rsvnj" path="res://assets/audio/distractions/throw_paper_ball/throw_wip.wav" id="5_33pyq"]
+[ext_resource type="AudioStream" uid="uid://pb4bvd4qm27a" path="res://assets/audio/tap_loop.wav" id="5_tap_loop"]
+[ext_resource type="Script" uid="uid://bvol8o01itani" path="res://assets/scripts/distractions/throw_paper_ball/ThrowChargeTone.cs" id="6_charge_tone"]
 
 [node name="ThrowPaperBall" type="Node" unique_id=619422973]
 script = ExtResource("1_dtqkm")
 _layoutCatalog = ExtResource("3_catalog")
 
 [node name="Stage" parent="." unique_id=245555896 instance=ExtResource("2_layout")]
+
+[node name="ChargeStartedSfx" type="AudioStreamPlayer" parent="." unique_id=1192585534]
+editor_description = "// [2-12-2026] Under investigation over legitimacy (might be deprecated in near future)"
+stream = ExtResource("4_33pyq")
+volume_db = -15.0
+
+[node name="ThrownSfx" type="AudioStreamPlayer" parent="." unique_id=1250976947]
+stream = ExtResource("5_33pyq")
+volume_db = -18.0
+
+[node name="ChargeToneSfx" type="AudioStreamPlayer" parent="." unique_id=1381403398 node_paths=PackedStringArray("_minigame")]
+editor_description = "// [2-12-2026] Currently disabled while finding a good match"
+stream = ExtResource("5_tap_loop")
+volume_db = -80.0
+script = ExtResource("6_charge_tone")
+_minigame = NodePath("..")
+
+[connection signal="ChargeStarted" from="." to="ChargeStartedSfx" method="play"]
+[connection signal="Thrown" from="." to="ThrownSfx" method="play"]

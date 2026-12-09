@@ -44,6 +44,11 @@ public partial class TrashCan : Node2D
     /// </summary>
     public Action? MinigameCompleted;
 
+    /// <summary>
+    /// Emitted when the paper ball enters the win-condition area (alongside <see cref="BallEntered"/>).
+    /// </summary>
+    [Signal] public delegate void BallEnteredCanEventHandler();
+
     // Called when the node enters the scene tree for the first time.
     public override void _Ready()
     {
@@ -120,6 +125,7 @@ public partial class TrashCan : Node2D
         {
             // Notify other components of the match
             BallEntered?.Invoke();
+            EmitSignalBallEnteredCan();
             // Start win condition timer
             _winCounter.Start();
         }

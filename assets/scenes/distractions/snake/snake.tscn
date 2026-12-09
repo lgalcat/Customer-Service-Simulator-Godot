@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://dca3gwi2vrdf6" path="res://assets/scripts/distractions/snake/SnakeBoard.cs" id="2_board"]
 [ext_resource type="TileSet" uid="uid://kg50oi6q7531" path="res://assets/resources/distractions/snake/snake_tiles_wip.tres" id="3_tiles"]
 [ext_resource type="Resource" uid="uid://csl2g1ctcmnbw" path="res://assets/resources/distractions/snake/snake_levels.tres" id="4_levels"]
+[ext_resource type="AudioStream" uid="uid://hecxxjfqlo4p" path="res://assets/audio/distractions/snake/snake_eat_wip.wav" id="5_eho5b"]
+[ext_resource type="AudioStream" uid="uid://7anqeu6akm8c" path="res://assets/audio/distractions/snake/snake_crash_wip.wav" id="6_eho5b"]
 
 [node name="Snake" type="Node" unique_id=479412699]
 script = ExtResource("1_root")
@@ -41,3 +43,15 @@ horizontal_alignment = 2
 position = Vector2(-128, -88)
 tile_set = ExtResource("3_tiles")
 script = ExtResource("2_board")
+
+[node name="FruitEatenSfx" type="AudioStreamPlayer" parent="." unique_id=1649456678]
+stream = ExtResource("5_eho5b")
+volume_db = -20.0
+max_polyphony = 2
+
+[node name="CrashedSfx" type="AudioStreamPlayer" parent="." unique_id=1243665236]
+stream = ExtResource("6_eho5b")
+volume_db = -16.0
+
+[connection signal="Crashed" from="." to="CrashedSfx" method="play"]
+[connection signal="FruitEaten" from="." to="FruitEatenSfx" method="play"]

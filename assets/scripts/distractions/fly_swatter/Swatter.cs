@@ -28,6 +28,16 @@ public partial class Swatter : Node2D
     [Export]
     private Rect2 _movementBounds = new Rect2(-110, -110, 220, 220);
 
+    /// <summary>
+    /// Emitted when a swing lands on no live fly.
+    /// </summary>
+    [Signal] public delegate void SwatMissedEventHandler();
+
+    /// <summary>
+    /// Emitted when a swing swats at least one fly.
+    /// </summary>
+    [Signal] public delegate void SwatHitEventHandler();
+
     // Internal timer that gates how soon another swing is allowed
     private Timer _cooldownTimer = null!;
 
@@ -93,14 +103,19 @@ public partial class Swatter : Node2D
         if (_state != SwatterState.idle) { return; }
 
         _hitScan.ForceShapecastUpdate();
+        int hits = 0;
         for (int i = 0; i < _hitScan.GetCollisionCount(); i++)
         {
             if (_hitScan.GetCollider(i) is Fly fly && fly.IsAlive)
             {
                 // [17/08/2026] In the future Swat() may have a return type, if it does this method will also need to change
                 fly.Swat();
+                hits++;
             }
         }
+        // After the loop, so a multi-kill sounds once (a winning hit is cut by the same-frame teardown)
+        if (hits > 0) { EmitSignalSwatHit(); }
+        else { EmitSignalSwatMissed(); }
 
         _smackFx.Visible = true;
         _smackFx.Play("smack");

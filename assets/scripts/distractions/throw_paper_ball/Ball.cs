@@ -26,9 +26,31 @@ public partial class Ball : RigidBody2D
 
     public Action? BallReset;
 
+    /// <summary>
+    /// Emitted when a thrown ball strikes something hard enough to be heard, with the contact impulse's magnitude.
+    /// Resting and rolling contacts don't repeat it.
+    /// </summary>
+    [Signal] public delegate void BouncedEventHandler(float strength);
+
+    /// <summary>
+    /// Emitted when the ball is put back on its spawn after its life timer runs out (alongside <see cref="BallReset"/>).
+    /// </summary>
+    [Signal] public delegate void BallWasResetEventHandler();
+
+    // Bounce detection: weakest contact impulse that counts, and the shortest gap between two bounces (seconds)
+    // [02/12/2026] Placeholder values, tune once real bounce clips are in
+    [Export] private float _bounceMinImpulse = 20f;
+    [Export] private float _bounceCooldown = 0.08f;
+    private int _lastContactCount;
+    private float _sinceBounce = float.PositiveInfinity;
+
     // Called when the node enters the scene tree for the first time.
     public override void _Ready()
     {
+        // Contact data in _IntegrateForces (bounce detection) needs both
+        ContactMonitor = true;
+        MaxContactsReported = Math.Max(MaxContactsReported, 4);
+
         // Create and configure the internal life timer
         _timer = new Timer
         {
@@ -52,6 +74,8 @@ public partial class Ball : RigidBody2D
     //Limit direct tampering of physics properties to this method
     public override void _IntegrateForces(PhysicsDirectBodyState2D state)
     {
+        DetectBounce(state);
+
         // Handles physics reset when necessary
         if (_state != BallState.overdue) { return; }
         
@@ -66,6 +90,29 @@ public partial class Ball : RigidBody2D
         _state = BallState.idle;
 
         BallReset?.Invoke();
+        EmitSignalBallWasReset();
+    }
+
+    // Emits Bounced when a new contact begins hard enough while thrown. A contact that persists (resting, rolling,
+    // being pushed by a moving bin) never raises the count again, so it can't repeat; the cooldown absorbs the
+    // contact count flickering while the ball rolls
+    private void DetectBounce(PhysicsDirectBodyState2D state)
+    {
+        int contacts = state.GetContactCount();
+        bool newContact = contacts > _lastContactCount;
+        _lastContactCount = contacts;
+        _sinceBounce += state.Step;
+        if (!newContact || _state != BallState.thrown || _sinceBounce < _bounceCooldown) { return; }
+
+        float strength = 0f;
+        for (int i = 0; i < contacts; i++)
+        {
+            strength = Mathf.Max(strength, state.GetContactImpulse(i).Length());
+        }
+        if (strength < _bounceMinImpulse) { return; }
+
+        _sinceBounce = 0f;
+        EmitSignalBounced(strength);
     }
 
     /// <summary>

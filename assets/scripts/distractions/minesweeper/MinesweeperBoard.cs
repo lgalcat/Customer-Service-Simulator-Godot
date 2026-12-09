@@ -39,6 +39,26 @@ public partial class MinesweeperBoard : TileMapLayer
     /// </summary>
     public Action? Cleared;
 
+    /// <summary>
+    /// Emitted when a click reveals safe cells: one cell, a cascade, or a chord. Once per click, never per cell.
+    /// </summary>
+    [Signal] public delegate void CellsRevealedEventHandler();
+
+    /// <summary>
+    /// Emitted when a right click plants a flag.
+    /// </summary>
+    [Signal] public delegate void FlagPlacedEventHandler();
+
+    /// <summary>
+    /// Emitted when a right click removes a flag.
+    /// </summary>
+    [Signal] public delegate void FlagRemovedEventHandler();
+
+    /// <summary>
+    /// Emitted when a click reveals a mine (alongside <see cref="MineHit"/>, which carries the cell).
+    /// </summary>
+    [Signal] public delegate void MineExplodedEventHandler();
+
     private bool _inputEnabled = true;
     /// <summary>
     /// When false, clicks are ignored and a pending left press is dropped
@@ -123,6 +143,8 @@ public partial class MinesweeperBoard : TileMapLayer
             {
                 Refresh();
                 FieldChanged?.Invoke();
+                if (_field.GetState(cell) == MinesweeperField.CellState.Flagged) { EmitSignalFlagPlaced(); }
+                else { EmitSignalFlagRemoved(); }
             }
         }
     }
@@ -138,8 +160,16 @@ public partial class MinesweeperBoard : TileMapLayer
 
         Refresh();
         FieldChanged?.Invoke();
-        if (result == MinesweeperField.RevealResult.Mine && _field.DetonatedCell is Vector2I detonated) { MineHit?.Invoke(detonated); }
-        else if (_field.IsCleared) { Cleared?.Invoke(); }
+        if (result == MinesweeperField.RevealResult.Mine)
+        {
+            if (_field.DetonatedCell is Vector2I detonated) { MineHit?.Invoke(detonated); }
+            EmitSignalMineExploded();
+            return;
+        }
+
+        // Before Cleared: the winning reveal tears the minigame down, which cuts this sound off anyway
+        EmitSignalCellsRevealed();
+        if (_field.IsCleared) { Cleared?.Invoke(); }
     }
 
     private Vector2I TileFor(Vector2I cell)

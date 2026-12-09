@@ -35,6 +35,16 @@ public partial class Player : CharacterBody2D
 
     private AnimatedSprite2D _sprite = null!;
 
+    /// <summary>
+    /// Emitted when a jump starts (JumpKey pressed while grounded).
+    /// </summary>
+    [Signal] public delegate void JumpedEventHandler();
+
+    /// <summary>
+    /// Emitted when the player touches ground after being airborne (jumping or falling).
+    /// </summary>
+    [Signal] public delegate void LandedEventHandler();
+
     public override void _Ready()
     {
         _sprite = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
@@ -66,6 +76,7 @@ public partial class Player : CharacterBody2D
             if (Input.IsActionJustPressed("JumpKey"))
             {
                 Velocity = new Vector2(Velocity.X, -_jumpVelocity);
+                EmitSignalJumped();
             }
             return;
         }
@@ -128,7 +139,11 @@ public partial class Player : CharacterBody2D
             : (Mathf.Abs(Velocity.X) > _walkingSpeedThreshold ? PlayerState.walking : PlayerState.idle);
 
         if (next == _state) { return; }
+        // Only from an airborne state: the first tick's err -> idle (spawning on the ground) isn't a landing
+        bool landed = (_state == PlayerState.jumping || _state == PlayerState.falling)
+            && (next == PlayerState.idle || next == PlayerState.walking);
         _state = next;
         _sprite.Play(_state.ToString());
+        if (landed) { EmitSignalLanded(); }
     }
 }

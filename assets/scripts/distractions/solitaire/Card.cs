@@ -41,6 +41,16 @@ public partial class Card : Area2D
     /// </summary>
     public static bool IsRed(Suit suit) => suit is Suit.Hearts or Suit.Diamonds;
 
+    /// <summary>
+    /// Invoked when the player picks this card (and the run above it) up to drag it.
+    /// </summary>
+    public Action? PickedUp;
+
+    /// <summary>
+    /// Invoked when a move by this card lands on a new pile: an accepted drop or a committed fast move.
+    /// </summary>
+    public Action? Placed;
+
     // Column/row into the card atlas' back design - fixed regardless of this card's actual suit/rank
     private static readonly Vector2I _faceDownFrame = new Vector2I(13, 1);
 
@@ -167,6 +177,7 @@ public partial class Card : Area2D
         target.AddCards(run);
 
         PlayFlightFrom(spriteStart);
+        Placed?.Invoke();
     }
 
     // Foundations are fixed by suit, so at most one can ever accept a given card
@@ -226,6 +237,7 @@ public partial class Card : Area2D
         }
 
         _state = CardState.dragging;
+        PickedUp?.Invoke();
     }
 
     // Handle where the card(s) should move after being dropped by the player.
@@ -240,10 +252,12 @@ public partial class Card : Area2D
         Pile source = CurrentPile!;
         Pile? target = ResolveDropTarget();
 
-        if (target != null && target.CanAccept(_dragRun))
+        bool accepted = target != null && target.CanAccept(_dragRun);
+        if (accepted)
         {
             source.RemoveCards(_dragRun);
-            target.AddCards(_dragRun);
+            // Non-null: "accepted" requires a target
+            target!.AddCards(_dragRun);
         }
         else
         {
@@ -257,6 +271,7 @@ public partial class Card : Area2D
         _dragRun.Clear();
         _followerOffsets.Clear();
         _state = CardState.idle;
+        if (accepted) { Placed?.Invoke(); }
     }
 
     // Locator method to find possible destination piles during "Release()"

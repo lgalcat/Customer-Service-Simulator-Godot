@@ -43,6 +43,16 @@ public partial class Solitaire : Distraction
     private List<TableauPile> _tableaus = new();
     private List<FoundationPile> _foundations = new();
 
+    /// <summary>
+    /// Emitted when the player picks up a card (re-emitted from the runtime-instanced cards, so the scene can wire it).
+    /// </summary>
+    [Signal] public delegate void CardPickedUpEventHandler();
+
+    /// <summary>
+    /// Emitted when a card move lands on a new pile: an accepted drop or a fast move (re-emitted from the cards).
+    /// </summary>
+    [Signal] public delegate void CardPlacedEventHandler();
+
     // Called when the node enters the scene tree for the first time.
     public override void _Ready()
     {
@@ -109,6 +119,19 @@ public partial class Solitaire : Distraction
 
         // Subscribed after dealing, so Kings a board places on foundations can't call Victory() from inside Setup()
         foreach (FoundationPile foundation in _foundations) { foundation.Filled += OnFoundationFilled; }
+
+        // Cards are instanced at runtime and have no node the scene could wire, so this fixed node re-emits their
+        // moves. Every card exists by now and lives as long as the minigame, so subscribing once covers its lifetime
+        List<Pile> piles = new List<Pile>(_tableaus) { stock, waste };
+        piles.AddRange(_foundations);
+        foreach (Pile pile in piles)
+        {
+            foreach (Card card in pile.Cards)
+            {
+                card.PickedUp += EmitSignalCardPickedUp;
+                card.Placed += EmitSignalCardPlaced;
+            }
+        }
     }
 
     /// <summary>

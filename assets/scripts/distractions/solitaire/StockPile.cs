@@ -13,6 +13,11 @@ public partial class StockPile : Pile
     /// </summary>
     public WastePile Waste = null!;
 
+    /// <summary>
+    /// Emitted when a click deals the top card face-up onto the waste (the draw is also the card's flip).
+    /// </summary>
+    [Signal] public delegate void DrewEventHandler();
+
     public override void _Ready()
     {
         base._Ready();
@@ -75,6 +80,7 @@ public partial class StockPile : Pile
             RemoveCards(single);
             card.SetFaceUp(true);
             Waste.AddCards(single);
+            EmitSignalDrew();
         }
         else if (Waste.TopCard != null)
         {

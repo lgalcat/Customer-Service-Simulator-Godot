@@ -57,6 +57,16 @@ public partial class Snake : Distraction
     /// </summary>
     public override int ViewportY { get => WindowSize.Y; }
 
+    /// <summary>
+    /// Emitted when a step eats a fruit (not the last one: eating that wins the round instead).
+    /// </summary>
+    [Signal] public delegate void FruitEatenEventHandler();
+
+    /// <summary>
+    /// Emitted when a step runs the body into a wall or into itself.
+    /// </summary>
+    [Signal] public delegate void CrashedEventHandler();
+
     // Child node references found during "Setup"
     private SnakeBoard _board = null!;
     private SnakeField _field = null!;
@@ -190,6 +200,7 @@ public partial class Snake : Distraction
         _board.Refresh();
         if (result == SnakeField.StepResult.Ate || result == SnakeField.StepResult.Cleared) { RefreshFruitCounter(); }
 
+        if (result == SnakeField.StepResult.Ate) { EmitSignalFruitEaten(); }
         if (result == SnakeField.StepResult.Died) { OnDied(); }
         else if (result == SnakeField.StepResult.Cleared) { Victory(); }
     }
@@ -198,6 +209,7 @@ public partial class Snake : Distraction
     private void OnDied()
     {
         _state = SnakeState.dead;
+        EmitSignalCrashed();
         // Without a tree there's no timer to wait on, so the respawn happens at once
         if (_deathTimer != null) { _deathTimer.Start(); }
         else { EndDeath(); }

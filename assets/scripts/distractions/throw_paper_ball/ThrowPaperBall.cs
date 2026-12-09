@@ -43,6 +43,24 @@ public partial class ThrowPaperBall : Distraction
     /// </summary>
     [Export] public PackedScene? LayoutOverride { get; set; }
 
+    /// <summary>
+    /// Emitted when the player starts charging a throw (the angle is locked in).
+    /// </summary>
+    [Signal] public delegate void ChargeStartedEventHandler();
+
+    /// <summary>
+    /// Emitted when the charged throw is released and the ball launched.
+    /// </summary>
+    [Signal] public delegate void ThrownEventHandler();
+
+    /// <summary>
+    /// Where the charging strength sits in the layout's range: 0 at the minimum, 1 at the maximum. Only meaningful
+    /// between <see cref="ChargeStarted"/> and <see cref="Thrown"/>
+    /// </summary>
+    public float ChargeProgress => _maxThrowStrength > _minThrowStrength
+        ? Mathf.Clamp((_throwStrength - _minThrowStrength) / (_maxThrowStrength - _minThrowStrength), 0f, 1f)
+        : 0f;
+
     // Child node references found during "Setup"
     private Ball _paperBall = null!;
     private TrashCan _paperBin = null!;
@@ -76,6 +94,7 @@ public partial class ThrowPaperBall : Distraction
                 {
                     _state = ThrowingState.charging;
                     _projection.DrawMaxSteps();
+                    EmitSignalChargeStarted();
                 }
                 break;
             case ThrowingState.charging:
@@ -91,6 +110,7 @@ public partial class ThrowPaperBall : Distraction
                     _paperBall.Throw(Vector2.FromAngle( Mathf.DegToRad(_throwAngle) ) * _throwStrength);
                     _state = ThrowingState.disabled;
                     _projection.HideAllSteps();
+                    EmitSignalThrown();
                 }
                 break;
             default:

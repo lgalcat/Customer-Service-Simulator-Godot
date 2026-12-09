@@ -59,6 +59,16 @@ public partial class FlySpawner : Node2D
     /// </summary>
     public Action? FlyDied;
 
+    /// <summary>
+    /// Invoked whenever <see cref="AliveCount"/> changes: once per fly spawned and once per fly death.
+    /// </summary>
+    public Action? FlyCountChanged;
+
+    /// <summary>
+    /// Flies currently alive: spawned and not yet swatted.
+    /// </summary>
+    public int AliveCount { get => _activeFlies.Count; }
+
     // Internal timer that paces waves
     private Timer _waveTimer = null!;
     private int _totalSpawned = 0;
@@ -119,6 +129,7 @@ public partial class FlySpawner : Node2D
 
         _activeFlies.Add(fly);
         _totalSpawned++;
+        FlyCountChanged?.Invoke();
     }
 
     // Drops a fly from tracking, forwards its death upstream, then brings the next wave early if the stage
@@ -126,6 +137,8 @@ public partial class FlySpawner : Node2D
     private void OnFlyDied(Fly fly)
     {
         _activeFlies.Remove(fly);
+        // Before FlyDied and the refill below, so listeners see this death before any refill's spawns
+        FlyCountChanged?.Invoke();
         FlyDied?.Invoke();
 
         if (!_spawningStopped && _refillThreshold > 0 && _activeFlies.Count < _refillThreshold)

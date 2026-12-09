@@ -8,11 +8,19 @@
 [ext_resource type="TileSet" uid="uid://sq4jj5sco1lf" path="res://assets/resources/distractions/platformer/forest_tiles_wip.tres" id="6_tileset"]
 [ext_resource type="Script" uid="uid://c8esthvcm5587" path="res://assets/scripts/distractions/platformer/Player.cs" id="7_player"]
 [ext_resource type="SpriteFrames" uid="uid://cl18gt3df3wrj" path="res://assets/animations/distractions/platformer/jumpman_frames_wip.tres" id="8_player_frames"]
+[ext_resource type="AudioStream" uid="uid://dr7xbnq2dn4a5" path="res://assets/audio/distractions/platformer/jump_short_wip.wav" id="9_03sfi"]
 [ext_resource type="Script" uid="uid://cqjsu41e0vtlg" path="res://assets/scripts/distractions/platformer/Goal.cs" id="9_goal"]
 [ext_resource type="SpriteFrames" uid="uid://dkc15swfba3er" path="res://assets/animations/distractions/platformer/star_frames_wip.tres" id="10_goal_frames"]
+[ext_resource type="AudioStream" uid="uid://ft56g311usi2" path="res://assets/audio/distractions/platformer/step_wip.wav" id="11_qm4qq"]
+[ext_resource type="Script" uid="uid://c1ebd4ssq00ik" path="res://assets/scripts/distractions/platformer/PlayerFootsteps.cs" id="12_footsteps"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
 size = Vector2(10, 24)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_03sfi"]
+random_pitch = 1.2599211
+streams_count = 1
+stream_0/stream = ExtResource("11_qm4qq")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_goal"]
 size = Vector2(12, 12)
@@ -85,7 +93,7 @@ script = ExtResource("7_player")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1548013268]
 sprite_frames = ExtResource("8_player_frames")
-animation = &"falling"
+animation = &"walking"
 
 [node name="PlayerCollision" type="CollisionShape2D" parent="Player" unique_id=1510393704]
 position = Vector2(0, 4)
@@ -94,6 +102,24 @@ shape = SubResource("RectangleShape2D_player")
 [node name="MainCamera" type="Camera2D" parent="Player" unique_id=2019663192]
 position_smoothing_enabled = true
 editor_draw_limits = true
+
+[node name="JumpedSfx" type="AudioStreamPlayer" parent="Player" unique_id=1885946913]
+stream = ExtResource("9_03sfi")
+volume_db = -15.0
+
+[node name="LandedSfx" type="AudioStreamPlayer" parent="Player" unique_id=1342629722]
+editor_description = "//[2-12-2026] Currently disabled while sound tuning other components"
+stream = ExtResource("11_qm4qq")
+volume_db = -80.0
+pitch_scale = 0.7
+
+[node name="FootstepSfx" type="AudioStreamPlayer" parent="Player" unique_id=1753038521 node_paths=PackedStringArray("_sprite")]
+stream = SubResource("AudioStreamRandomizer_03sfi")
+volume_db = -25.0
+max_polyphony = 2
+script = ExtResource("12_footsteps")
+_sprite = NodePath("../AnimatedSprite2D")
+_footfallFrames = PackedInt32Array(2, 7)
 
 [node name="Goal" type="Area2D" parent="." unique_id=207218050]
 position = Vector2(30, -17)
@@ -110,3 +136,6 @@ process_material = SubResource("ParticleProcessMaterial_goal")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Goal" unique_id=1148532466]
 sprite_frames = ExtResource("10_goal_frames")
 autoplay = "default"
+
+[connection signal="Jumped" from="Player" to="Player/JumpedSfx" method="play"]
+[connection signal="Landed" from="Player" to="Player/LandedSfx" method="play"]
