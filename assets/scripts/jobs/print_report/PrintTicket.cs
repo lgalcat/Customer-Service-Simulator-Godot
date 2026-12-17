@@ -24,7 +24,7 @@ public partial class PrintTicket : Node2D
     /// </summary>
     public void ShowProgress(int printed, int total)
     {
-        Progress.Text = $"Pages {printed} / {total}";
+        Progress.Text = $"|  {printed}/{total}";
     }
 
     /// <summary>

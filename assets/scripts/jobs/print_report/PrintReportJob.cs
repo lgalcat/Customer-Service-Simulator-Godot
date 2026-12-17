@@ -164,7 +164,7 @@ public partial class PrintReportJob : Job
         _state = PrintState.ready;
         _panel!.Reset();
         _panel.GetLight(PrinterPanel.PrintButton).TurnOn();
-        _ticket!.ShowStatus("Ready: press PRINT");
+        _ticket!.ShowStatus("Listo para imprimir");
     }
 
     private void StartPrint()
@@ -174,7 +174,7 @@ public partial class PrintReportJob : Job
         _troublePending = _pageHadTrouble;
         _tray!.BeginPage(_printSeconds);
         _panel!.GetLight(PrinterPanel.PrintButton).StartBlink(_printBlinkPeriod);
-        _ticket!.ShowStatus("Printing...");
+        _ticket!.ShowStatus("Imprimiendo...");
 
         if (!_pageHadTrouble)
         {
@@ -205,7 +205,7 @@ public partial class PrintReportJob : Job
         _state = PrintState.warning;
         _troublePending = false;
         _panel!.GetLight(_warningButton).StartBlink(_warningBlinkPeriod);
-        _ticket!.ShowStatus("Warning! Press the blinking button");
+        _ticket!.ShowStatus("¡FALLO DETECTADO!");
         // The window never outlasts the print itself
         StartTimer(Math.Min(_warningSeconds, _printSeconds - _troubleAt));
     }
@@ -215,7 +215,7 @@ public partial class PrintReportJob : Job
         float elapsed = (float)(_printTimer!.WaitTime - _printTimer.TimeLeft);
         _state = PrintState.printing;
         _panel!.GetLight(_warningButton).Flash(_pressFlashSeconds);
-        _ticket!.ShowStatus("Printing...");
+        _ticket!.ShowStatus("Imprimiendo...");
         StartTimer(_printSeconds - _troubleAt - elapsed);
     }
 
@@ -238,7 +238,7 @@ public partial class PrintReportJob : Job
         _code!.Reset();
         _playingBack = true;
         _panel!.Reset();
-        _ticket!.ShowStatus("PAPER JAM: repeat the code (PRINT replays it)");
+        _ticket!.ShowStatus("ERROR: hoja atascada");
 
         _playback = CreateTween();
         _playback.TweenInterval(_codeLeadIn);
@@ -263,11 +263,11 @@ public partial class PrintReportJob : Job
         {
             case JamCode.Result.Correct:
                 _panel!.GetLight(button).Flash(_pressFlashSeconds);
-                _ticket!.ShowStatus($"PAPER JAM: code {_code.Progress} / {_code.Sequence.Count}");
+                _ticket!.ShowStatus($"ERROR: progreso {_code.Progress}/{_code.Sequence.Count}");
                 break;
             case JamCode.Result.Wrong:
                 for (int i = PrinterPanel.PrintButton + 1; i < _panel!.ButtonCount; i++) { _panel.GetLight(i).Flash(_pressFlashSeconds); }
-                _ticket!.ShowStatus("Wrong code: try again (PRINT replays it)");
+                _ticket!.ShowStatus("Codigo incorrecto");
                 break;
             case JamCode.Result.Solved:
                 _code = null;
@@ -294,7 +294,7 @@ public partial class PrintReportJob : Job
         _state = PrintState.collecting;
         _panel!.Reset();
         _tray.ShowPickup();
-        _ticket.ShowStatus("Done: collect the pages");
+        _ticket.ShowStatus("Fin: Vacie bandeja");
     }
 
     private void OnPickedUp()
@@ -303,7 +303,7 @@ public partial class PrintReportJob : Job
 
         _state = PrintState.done;
         _tray!.HideAll();
-        _ticket!.ShowStatus("Collected");
+        _ticket!.ShowStatus("Tarea finalizada");
         if (_completionDelay <= 0f) { Complete(); }
         else { _completionTimer!.Start(_completionDelay); }
     }

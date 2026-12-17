@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://4j3ova7xuppc" path="res://assets/scripts/office/OfficeScreen.cs" id="1_screen"]
 [ext_resource type="Texture2D" uid="uid://buul3dhrne28c" path="res://assets/textures/office/printer/office_printer_base_v0.png" id="2_base"]
-[ext_resource type="Texture2D" uid="uid://bpoxyx35rwogl" path="res://assets/textures/office/printer/office_printer_front_v0.png" id="3_front"]
+[ext_resource type="Texture2D" uid="uid://bu2xj5dikhmb6" path="res://assets/textures/office/printer/office_printer_front_v1.png" id="3_p1xya"]
 [ext_resource type="Script" uid="uid://r17btfnn23cq" path="res://assets/scripts/office/SpriteInteractable.cs" id="4_c44rp"]
 [ext_resource type="Texture2D" uid="uid://ccsfrqqn0mlgi" path="res://assets/textures/office/printer/office_printer_buttonD_v0.png" id="5_delx4"]
 [ext_resource type="Texture2D" uid="uid://dq8xae58plors" path="res://assets/textures/office/printer/office_printer_buttonC_v0.png" id="6_ssbrx"]
@@ -10,10 +10,11 @@
 [ext_resource type="Texture2D" uid="uid://bixy56th72uer" path="res://assets/textures/office/printer/office_printer_buttonA_v0.png" id="8_pbr8n"]
 [ext_resource type="Script" uid="uid://dy573wrkedcoq" path="res://assets/scripts/office/CursorHint.cs" id="9_cursorhint"]
 [ext_resource type="Resource" uid="uid://bdr7xj1wwdvoa" path="res://assets/resources/office/exit_cursor_hint.tres" id="10_cursorstyle"]
-[ext_resource type="Script" path="res://assets/scripts/office/InteractableFeedback.cs" id="11_feedback"]
-[ext_resource type="Resource" path="res://assets/resources/office/hover_outline_style.tres" id="12_hover"]
-[ext_resource type="Script" path="res://assets/scripts/office/IndicatorLight.cs" id="13_light"]
-[ext_resource type="Script" path="res://assets/scripts/office/PrinterPanel.cs" id="14_panel"]
+[ext_resource type="Script" uid="uid://dca2oufbym66h" path="res://assets/scripts/office/InteractableFeedback.cs" id="11_feedback"]
+[ext_resource type="Texture2D" uid="uid://bn3raawpalcll" path="res://assets/textures/office/printer/office_printer_blinker_v1.png" id="12_31ala"]
+[ext_resource type="Resource" uid="uid://bf1qv6s0qquo2" path="res://assets/resources/office/hover_outline_style.tres" id="12_hover"]
+[ext_resource type="Script" uid="uid://cuws3ax30smep" path="res://assets/scripts/office/IndicatorLight.cs" id="13_light"]
+[ext_resource type="Script" uid="uid://dua6fqv4yjql8" path="res://assets/scripts/office/PrinterPanel.cs" id="14_panel"]
 
 [node name="PrinterScreen" type="Node2D" unique_id=78812244 node_paths=PackedStringArray("Fixtures")]
 script = ExtResource("1_screen")
@@ -23,14 +24,14 @@ Fixtures = [NodePath("PrinterPanel"), NodePath("OutputAnchor"), NodePath("Ticket
 texture = ExtResource("2_base")
 centered = false
 
-[node name="OutputAnchor" type="Node2D" parent="."]
+[node name="OutputAnchor" type="Node2D" parent="." unique_id=1020555739]
 editor_description = "Anchor: what comes out of the printer (e.g. a job's printed pages). Drawn behind Front, so a page is hidden by the printer body until it passes the body's lower edge (about y 270) over the output tray painted in Base. Keep at identity transform."
 
 [node name="Front" type="Sprite2D" parent="." unique_id=1480934257]
-texture = ExtResource("3_front")
+texture = ExtResource("3_p1xya")
 centered = false
 
-[node name="TicketAnchor" type="Node2D" parent="."]
+[node name="TicketAnchor" type="Node2D" parent="." unique_id=346558893]
 editor_description = "Anchor: notes and readouts lying on or around the printer (e.g. a job's print order), drawn over Front. Keep at identity transform."
 
 [node name="ButtonD" type="Area2D" parent="." unique_id=220338312]
@@ -42,7 +43,7 @@ centered = false
 script = ExtResource("11_feedback")
 _hover = ExtResource("12_hover")
 
-[node name="Light" type="Sprite2D" parent="ButtonD"]
+[node name="Light" type="Sprite2D" parent="ButtonD" unique_id=1174201152]
 editor_description = "[22/10/2026] PLACEHOLDER colour (magenta), tuned for the grey button art: LightColor multiplies it, hence channels above 1."
 texture = ExtResource("5_delx4")
 centered = false
@@ -61,7 +62,7 @@ centered = false
 script = ExtResource("11_feedback")
 _hover = ExtResource("12_hover")
 
-[node name="Light" type="Sprite2D" parent="ButtonC"]
+[node name="Light" type="Sprite2D" parent="ButtonC" unique_id=100208502]
 editor_description = "[22/10/2026] PLACEHOLDER colour (amber), tuned for the grey button art: LightColor multiplies it, hence channels above 1."
 texture = ExtResource("6_ssbrx")
 centered = false
@@ -80,7 +81,7 @@ centered = false
 script = ExtResource("11_feedback")
 _hover = ExtResource("12_hover")
 
-[node name="Light" type="Sprite2D" parent="ButtonB"]
+[node name="Light" type="Sprite2D" parent="ButtonB" unique_id=11329078]
 editor_description = "[22/10/2026] PLACEHOLDER colour (cyan), tuned for the grey button art: LightColor multiplies it, hence channels above 1."
 texture = ExtResource("7_2maq6")
 centered = false
@@ -99,7 +100,7 @@ centered = false
 script = ExtResource("11_feedback")
 _hover = ExtResource("12_hover")
 
-[node name="Light" type="Sprite2D" parent="ButtonA"]
+[node name="Light" type="Sprite2D" parent="ButtonA" unique_id=660643352]
 editor_description = "[22/10/2026] PLACEHOLDER colour (green), tuned for the near-white button art: LightColor multiplies it."
 texture = ExtResource("8_pbr8n")
 centered = false
@@ -108,6 +109,10 @@ LightColor = Color(0.34, 1.09, 0.4, 1)
 
 [node name="CollisionArea" type="CollisionPolygon2D" parent="ButtonA" unique_id=834302855]
 polygon = PackedVector2Array(486, 183, 489, 196, 503, 196, 505, 194, 505, 188, 503, 183)
+
+[node name="Blinker" type="Sprite2D" parent="." unique_id=1042995558]
+texture = ExtResource("12_31ala")
+centered = false
 
 [node name="Back" type="Area2D" parent="." unique_id=1400493998]
 editor_description = "[01/10/2026] PLACEHOLDER: no art yet (pending the baked-in signifier prototype) - just a functional edge hotspot back to MainScreen. Hitbox is a placeholder band, resize/reshape once real screen content exists."
@@ -120,10 +125,13 @@ polygon = PackedVector2Array(0, 0, 640, 0, 640, 360, 616, 360, 616, 24, 24, 24, 
 script = ExtResource("9_cursorhint")
 _style = ExtResource("10_cursorstyle")
 
-[node name="PrinterPanel" type="Node" parent="." node_paths=PackedStringArray("_buttons")]
+[node name="PrinterPanel" type="Node" parent="." unique_id=480898524 node_paths=PackedStringArray("_buttons")]
 editor_description = "Device: the printer's buttons as one indexed event plus their lights (index order: A = print, then B, C, D)."
 script = ExtResource("14_panel")
 _buttons = [NodePath("../ButtonA"), NodePath("../ButtonB"), NodePath("../ButtonC"), NodePath("../ButtonD")]
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=21308362]
+position = Vector2(195, 140)
 
 [connection signal="Clicked" from="Back" to="." method="RequestScreenChange" binds= ["MainScreen"]]
 [connection signal="HoverEnded" from="Back" to="CursorHint" method="OnHoverEnded"]

@@ -1,6 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://crh5b2wtkhets"]
 
-[ext_resource type="Script" path="res://assets/scripts/jobs/print_report/PrintTicket.cs" id="1_ticket"]
+[ext_resource type="Script" uid="uid://c6n0pf4yy6cn2" path="res://assets/scripts/jobs/print_report/PrintTicket.cs" id="1_ticket"]
+[ext_resource type="FontFile" uid="uid://cjepxwmmffty1" path="res://assets/resources/Kenney Mini.ttf" id="2_lhtse"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_note"]
 bg_color = Color(0.98, 0.92, 0.55, 1)
@@ -8,13 +9,14 @@ bg_color = Color(0.98, 0.92, 0.55, 1)
 [sub_resource type="Theme" id="Theme_note"]
 default_font_size = 10
 Label/colors/font_color = Color(0.2, 0.17, 0.1, 1)
+Label/fonts/font = ExtResource("2_lhtse")
 Panel/styles/panel = SubResource("StyleBoxFlat_note")
 
-[node name="PrintTicket" type="Node2D"]
-position = Vector2(28, 32)
+[node name="PrintTicket" type="Node2D" unique_id=1305493451]
+position = Vector2(195, 140)
 script = ExtResource("1_ticket")
 
-[node name="Note" type="Control" parent="."]
+[node name="Note" type="Control" parent="." unique_id=114986034]
 editor_description = "[22/10/2026] PLACEHOLDER: a flat sticky note in Godot's built-in font until art exists, pinned on the wall left of the printer. Decorative: every Control ignores the mouse."
 layout_mode = 3
 anchors_preset = 0
@@ -23,35 +25,24 @@ offset_bottom = 92.0
 mouse_filter = 2
 theme = SubResource("Theme_note")
 
-[node name="Background" type="Panel" parent="Note"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="Title" type="Label" parent="Note"]
+[node name="Title" type="Label" parent="Note" unique_id=268629414]
+editor_description = "17/12/2026 Current target design doesn't have space to fit descriptive titles, hidden until further review"
+visible = false
 layout_mode = 0
-offset_left = 6.0
-offset_top = 4.0
-offset_right = 110.0
-offset_bottom = 18.0
+offset_right = 104.0
+offset_bottom = 14.0
 text = "PRINT: REPORT"
 
-[node name="Progress" type="Label" parent="Note"]
+[node name="Progress" type="Label" parent="Note" unique_id=629571564]
 layout_mode = 0
-offset_left = 6.0
-offset_top = 20.0
-offset_right = 110.0
-offset_bottom = 34.0
-text = "Pages 0 / 0"
+offset_left = 112.0
+offset_right = 157.0
+offset_bottom = 14.0
+text = "|  00/00"
+horizontal_alignment = 2
 
-[node name="Status" type="Label" parent="Note"]
+[node name="Status" type="Label" parent="Note" unique_id=208111099]
 layout_mode = 0
-offset_left = 6.0
-offset_top = 40.0
-offset_right = 110.0
-offset_bottom = 88.0
+offset_right = 112.0
+offset_bottom = 14.0
 autowrap_mode = 3
