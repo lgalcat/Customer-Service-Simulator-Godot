@@ -19,9 +19,11 @@ public partial class Solitaire : Distraction
     /// </summary>
     public override int ViewportY { get => _viewportY; }
 
-    // Whether Setup() deals a randomized traditional deal when no BoardOverride is set
-    // [18/11/2026] Authored boards (BoardOverride) are an interim exploration source; the final deal sourcing is
-    // still undecided, so without either no cards are dealt
+    // Board pools rolled from during "Setup" by difficulty; null or empty falls back to _randomizeDeal
+    [Export] private SolitaireBoardCatalog? _boardCatalog;
+
+    // Fallback when neither BoardOverride nor the catalog yields a board: whether Setup() deals a randomized
+    // traditional deal. Without any of the three no cards are dealt
     [Export]
     private bool _randomizeDeal = false;
 
@@ -101,18 +103,18 @@ public partial class Solitaire : Distraction
         if (waste == null) { throw new NullReferenceException("Solitaire: missing required child 'Stage/WastePile'"); }
         stock.Waste = waste;
 
-        // [18/11/2026] TODO: BoardOverride is an interim exploration source; replace or extend once the final
-        // deal sourcing (e.g. "short" boards) is decided
-        if (BoardOverride != null)
+        // Pick the board: the override, else a roll from the catalog, else the randomized deal (if enabled)
+        if (BoardOverride != null) { GD.Print($"Solitaire: BoardOverride forces '{BoardOverride.ResourcePath}'"); }
+        SolitaireBoard? board = BoardOverride ?? _boardCatalog?.Pick(difficulty);
+        if (board != null)
         {
-            GD.Print($"Solitaire: BoardOverride forces '{BoardOverride.ResourcePath}'");
-            DealBuilder.DealBoard(BoardOverride.Parse(), _cardScene, dragLayer, _tableaus, _foundations, stock, waste);
+            DealBuilder.DealBoard(board.Parse(), _cardScene, dragLayer, _tableaus, _foundations, stock, waste);
 
             // A pre-won board would otherwise sit there unwinnable (Filled only fires on a King being added)
             int filledCount = CountFilledFoundations();
             if (filledCount >= _foundationsRequiredToWin)
             {
-                throw new InvalidOperationException($"Solitaire: board '{BoardOverride.ResourcePath}' is already won ({filledCount} foundations hold a King, {_foundationsRequiredToWin} required)");
+                throw new InvalidOperationException($"Solitaire: board '{board.ResourcePath}' is already won ({filledCount} foundations hold a King, {_foundationsRequiredToWin} required)");
             }
         }
         else if (_randomizeDeal) { DealBuilder.Deal(_cardScene, dragLayer, _tableaus, stock); }

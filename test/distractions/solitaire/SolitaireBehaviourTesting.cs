@@ -42,11 +42,13 @@ public class SolitaireBehaviourTesting : DistractionTesting
     // Setup() builds (which never enters a live tree). Setup() is the hosting factory's job at
     // runtime; call it before tree entry (the runner enters the tree on Load), since _Ready() no
     // longer does.
-    // A board, when given, is set as this instance's BoardOverride only (never saved)
+    // The catalog is cleared so cases don't roll a random catalog board per run: with no board given they get the
+    // randomized fallback deal, and a given board is set as this instance's BoardOverride only (never saved)
     private static ISceneRunner LoadRunner(out Solitaire solitaire, SolitaireBoard? board = null)
     {
         solitaire = GD.Load<PackedScene>(ScenePath).Instantiate<Solitaire>();
-        if (board != null) { solitaire.BoardOverride = board; }
+        solitaire.Set("_boardCatalog", new Variant());
+        solitaire.BoardOverride = board;
         solitaire.Setup(1);
         return ISceneRunner.Load(solitaire, true, true);
     }

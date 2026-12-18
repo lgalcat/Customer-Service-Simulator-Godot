@@ -36,7 +36,7 @@ offset_top = -104.0
 offset_right = 128.0
 offset_bottom = -88.0
 theme_override_font_sizes/font_size = 12
-text = "Arrows / WASD to start"
+text = "Pulsa Flechas / WASD para empezar"
 horizontal_alignment = 2
 
 [node name="Board" type="TileMapLayer" parent="Stage" unique_id=807930775]

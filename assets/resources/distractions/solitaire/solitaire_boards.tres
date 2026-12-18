@@ -1,0 +1,145 @@
+[gd_resource type="Resource" script_class="SolitaireBoardCatalog" format=3]
+
+[ext_resource type="Script" path="res://assets/scripts/distractions/solitaire/SolitaireBoardCatalog.cs" id="1_catalog"]
+[ext_resource type="Script" path="res://assets/scripts/distractions/solitaire/SolitaireBoardEntry.cs" id="2_entry"]
+[ext_resource type="Script" path="res://assets/scripts/distractions/solitaire/SolitaireBoard.cs" id="3_board"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1001_m15_rnt3.tres" id="4_D1001"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1002_m16_rnt3.tres" id="5_D1002"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1003_m17_rnt3.tres" id="6_D1003"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1004_m19_rnt3.tres" id="7_D1004"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1005_m20_rnt3.tres" id="8_D1005"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1006_m22_rnt3.tres" id="9_D1006"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1007_m24_rnt3.tres" id="10_D1007"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1008_m27_rnt3.tres" id="11_D1008"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1009_m28_rnt3.tres" id="12_D1009"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1010_m28_rnt3.tres" id="13_D1010"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1011_m16_rnt4.tres" id="14_D1011"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1012_m17_rnt4.tres" id="15_D1012"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1013_m17_rnt4.tres" id="16_D1013"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1014_m18_rnt4.tres" id="17_D1014"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1015_m18_rnt4.tres" id="18_D1015"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1016_m18_rnt4.tres" id="19_D1016"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1017_m19_rnt4.tres" id="20_D1017"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1018_m20_rnt4.tres" id="21_D1018"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1019_m21_rnt4.tres" id="22_D1019"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1020_m21_rnt4.tres" id="23_D1020"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1021_m23_rnt4.tres" id="24_D1021"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1022_m23_rnt4.tres" id="25_D1022"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1023_m24_rnt4.tres" id="26_D1023"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1024_m25_rnt4.tres" id="27_D1024"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1025_m27_rnt4.tres" id="28_D1025"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1026_m28_rnt4.tres" id="29_D1026"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1027_m28_rnt4.tres" id="30_D1027"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1028_m30_rnt4.tres" id="31_D1028"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1029_m30_rnt4.tres" id="32_D1029"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1030_m17_rnt5.tres" id="33_D1030"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1031_m18_rnt5.tres" id="34_D1031"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1032_m18_rnt5.tres" id="35_D1032"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1033_m19_rnt5.tres" id="36_D1033"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1034_m19_rnt5.tres" id="37_D1034"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1035_m19_rnt5.tres" id="38_D1035"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1036_m19_rnt5.tres" id="39_D1036"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1037_m19_rnt5.tres" id="40_D1037"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1038_m20_rnt5.tres" id="41_D1038"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1039_m20_rnt5.tres" id="42_D1039"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1040_m20_rnt5.tres" id="43_D1040"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1041_m22_rnt5.tres" id="44_D1041"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1042_m22_rnt5.tres" id="45_D1042"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1043_m23_rnt5.tres" id="46_D1043"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1044_m24_rnt5.tres" id="47_D1044"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1045_m25_rnt5.tres" id="48_D1045"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1046_m28_rnt5.tres" id="49_D1046"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1047_m28_rnt5.tres" id="50_D1047"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1048_m29_rnt5.tres" id="51_D1048"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1049_m29_rnt5.tres" id="52_D1049"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1050_m30_rnt5.tres" id="53_D1050"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1051_m30_rnt5.tres" id="54_D1051"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1052_m16_rnt6.tres" id="55_D1052"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1053_m17_rnt6.tres" id="56_D1053"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1054_m17_rnt6.tres" id="57_D1054"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1055_m19_rnt6.tres" id="58_D1055"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1056_m20_rnt6.tres" id="59_D1056"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1057_m20_rnt6.tres" id="60_D1057"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1058_m21_rnt6.tres" id="61_D1058"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1059_m22_rnt6.tres" id="62_D1059"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1060_m22_rnt6.tres" id="63_D1060"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1061_m22_rnt6.tres" id="64_D1061"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1062_m23_rnt6.tres" id="65_D1062"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1063_m24_rnt6.tres" id="66_D1063"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1064_m24_rnt6.tres" id="67_D1064"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1065_m25_rnt6.tres" id="68_D1065"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1066_m25_rnt6.tres" id="69_D1066"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1067_m26_rnt6.tres" id="70_D1067"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1068_m27_rnt6.tres" id="71_D1068"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1069_m28_rnt6.tres" id="72_D1069"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1070_m28_rnt6.tres" id="73_D1070"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1071_m29_rnt6.tres" id="74_D1071"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1072_m29_rnt6.tres" id="75_D1072"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1073_m30_rnt6.tres" id="76_D1073"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1074_m22_rnt7.tres" id="77_D1074"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1075_m24_rnt7.tres" id="78_D1075"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1076_m24_rnt7.tres" id="79_D1076"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1077_m25_rnt7.tres" id="80_D1077"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1078_m26_rnt7.tres" id="81_D1078"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1079_m27_rnt7.tres" id="82_D1079"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1080_m27_rnt7.tres" id="83_D1080"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1081_m27_rnt7.tres" id="84_D1081"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1082_m27_rnt7.tres" id="85_D1082"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1083_m29_rnt7.tres" id="86_D1083"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1084_m29_rnt7.tres" id="87_D1084"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1085_m29_rnt7.tres" id="88_D1085"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1086_m29_rnt7.tres" id="89_D1086"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1087_m30_rnt7.tres" id="90_D1087"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1088_m28_rnt8.tres" id="91_D1088"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1089_m28_rnt8.tres" id="92_D1089"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1090_m29_rnt8.tres" id="93_D1090"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1091_m29_rnt8.tres" id="94_D1091"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1092_m30_rnt8.tres" id="95_D1092"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1093_m30_rnt8.tres" id="96_D1093"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1094_m30_rnt8.tres" id="97_D1094"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1095_m30_rnt8.tres" id="98_D1095"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1096_m30_rnt8.tres" id="99_D1096"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1097_m29_rnt9.tres" id="100_D1097"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1098_m30_rnt9.tres" id="101_D1098"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1099_m30_rnt9.tres" id="102_D1099"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1100_m30_rnt9.tres" id="103_D1100"]
+
+[sub_resource type="Resource" id="Resource_d1"]
+script = ExtResource("2_entry")
+MinDifficulty = 1
+MaxDifficulty = 1
+Boards = Array[ExtResource("3_board")]([ExtResource("4_D1001"), ExtResource("5_D1002"), ExtResource("6_D1003"), ExtResource("7_D1004"), ExtResource("8_D1005"), ExtResource("9_D1006"), ExtResource("14_D1011"), ExtResource("15_D1012"), ExtResource("16_D1013"), ExtResource("17_D1014"), ExtResource("18_D1015"), ExtResource("19_D1016"), ExtResource("20_D1017"), ExtResource("21_D1018"), ExtResource("22_D1019"), ExtResource("23_D1020")])
+
+[sub_resource type="Resource" id="Resource_d2"]
+script = ExtResource("2_entry")
+MinDifficulty = 2
+MaxDifficulty = 2
+Boards = Array[ExtResource("3_board")]([ExtResource("10_D1007"), ExtResource("11_D1008"), ExtResource("12_D1009"), ExtResource("13_D1010"), ExtResource("24_D1021"), ExtResource("25_D1022"), ExtResource("26_D1023"), ExtResource("27_D1024"), ExtResource("28_D1025"), ExtResource("29_D1026"), ExtResource("30_D1027"), ExtResource("31_D1028"), ExtResource("32_D1029")])
+
+[sub_resource type="Resource" id="Resource_d3"]
+script = ExtResource("2_entry")
+MinDifficulty = 3
+MaxDifficulty = 3
+Boards = Array[ExtResource("3_board")]([ExtResource("33_D1030"), ExtResource("34_D1031"), ExtResource("35_D1032"), ExtResource("36_D1033"), ExtResource("37_D1034"), ExtResource("38_D1035"), ExtResource("39_D1036"), ExtResource("40_D1037"), ExtResource("41_D1038"), ExtResource("42_D1039"), ExtResource("43_D1040"), ExtResource("44_D1041"), ExtResource("45_D1042"), ExtResource("55_D1052"), ExtResource("56_D1053"), ExtResource("57_D1054"), ExtResource("58_D1055"), ExtResource("59_D1056"), ExtResource("60_D1057"), ExtResource("61_D1058"), ExtResource("62_D1059"), ExtResource("63_D1060"), ExtResource("64_D1061")])
+
+[sub_resource type="Resource" id="Resource_d4"]
+script = ExtResource("2_entry")
+MinDifficulty = 4
+MaxDifficulty = 4
+Boards = Array[ExtResource("3_board")]([ExtResource("46_D1043"), ExtResource("47_D1044"), ExtResource("48_D1045"), ExtResource("49_D1046"), ExtResource("50_D1047"), ExtResource("51_D1048"), ExtResource("52_D1049"), ExtResource("53_D1050"), ExtResource("54_D1051"), ExtResource("65_D1062"), ExtResource("66_D1063"), ExtResource("67_D1064"), ExtResource("68_D1065"), ExtResource("69_D1066"), ExtResource("70_D1067"), ExtResource("71_D1068"), ExtResource("72_D1069"), ExtResource("73_D1070"), ExtResource("74_D1071"), ExtResource("75_D1072"), ExtResource("76_D1073")])
+
+[sub_resource type="Resource" id="Resource_d5"]
+script = ExtResource("2_entry")
+MinDifficulty = 5
+MaxDifficulty = 5
+Boards = Array[ExtResource("3_board")]([ExtResource("77_D1074"), ExtResource("78_D1075"), ExtResource("79_D1076"), ExtResource("80_D1077"), ExtResource("81_D1078"), ExtResource("82_D1079"), ExtResource("83_D1080"), ExtResource("84_D1081"), ExtResource("85_D1082"), ExtResource("86_D1083"), ExtResource("87_D1084"), ExtResource("88_D1085"), ExtResource("89_D1086"), ExtResource("90_D1087")])
+
+[sub_resource type="Resource" id="Resource_d6"]
+script = ExtResource("2_entry")
+MinDifficulty = 6
+MaxDifficulty = 6
+Boards = Array[ExtResource("3_board")]([ExtResource("91_D1088"), ExtResource("92_D1089"), ExtResource("93_D1090"), ExtResource("94_D1091"), ExtResource("95_D1092"), ExtResource("96_D1093"), ExtResource("97_D1094"), ExtResource("98_D1095"), ExtResource("99_D1096"), ExtResource("100_D1097"), ExtResource("101_D1098"), ExtResource("102_D1099"), ExtResource("103_D1100")])
+
+[resource]
+script = ExtResource("1_catalog")
+Entries = Array[ExtResource("2_entry")]([SubResource("Resource_d1"), SubResource("Resource_d2"), SubResource("Resource_d3"), SubResource("Resource_d4"), SubResource("Resource_d5"), SubResource("Resource_d6")])

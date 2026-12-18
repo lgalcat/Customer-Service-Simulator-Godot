@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://crvy5uqrukhyx"]
 
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_D1_demo/board_D1091_m29_rnt8.tres" id="2_7adye"]
 [ext_resource type="PackedScene" uid="uid://ctcb2y3xu2u8s" path="res://assets/scenes/distractions/solitaire/card.tscn" id="2_fsgdk"]
-[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/boards/pool_C1_fair/board_C1022_m22.tres" id="2_ox466"]
 [ext_resource type="Script" uid="uid://b87o2bky6ber7" path="res://assets/scripts/distractions/solitaire/Solitaire.cs" id="2_solitaire"]
 [ext_resource type="Texture2D" uid="uid://bgt8futvfwq5l" path="res://assets/textures/distractions/solitaire/placeholder_background_410x240.png" id="2_xybw0"]
 [ext_resource type="Texture2D" uid="uid://d3tu2mfi87e0q" path="res://assets/textures/distractions/solitaire/card_pile_tilemap_wip2.png" id="3_kende"]
@@ -12,14 +12,16 @@
 [ext_resource type="AudioStream" uid="uid://btmh3ujdib6gk" path="res://assets/audio/distractions/solitaire/card_waste_wip.wav" id="9_7adye"]
 [ext_resource type="AudioStream" uid="uid://bw6bjhb102nrb" path="res://assets/audio/distractions/solitaire/card_draw_wip.wav" id="11_7adye"]
 [ext_resource type="AudioStream" uid="uid://dbwvp4myyin5" path="res://assets/audio/distractions/solitaire/card_place_wip.wav" id="12_iycgt"]
+[ext_resource type="Resource" path="res://assets/resources/distractions/solitaire/solitaire_boards.tres" id="13_boards"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lveow"]
 size = Vector2(40, 60)
 
 [node name="Solitaire" type="Node" unique_id=1042936534]
 script = ExtResource("2_solitaire")
+_boardCatalog = ExtResource("13_boards")
 _randomizeDeal = true
-BoardOverride = ExtResource("2_ox466")
+BoardOverride = ExtResource("2_7adye")
 _cardScene = ExtResource("2_fsgdk")
 
 [node name="Stage" type="Node2D" parent="." unique_id=165803047]
