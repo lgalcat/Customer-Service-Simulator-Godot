@@ -10,7 +10,7 @@ using static FillDocumentTestKit;
 [RequireGodotRuntime]
 public class DocumentRecordTesting
 {
-    // The record follows the document's line order, which is what the monitor lists
+    // The record follows the document's line order (the monitor reorders it on its own)
     [TestCase]
     public void GenerateMakesOneEntryPerSpecInSpecOrder()
     {

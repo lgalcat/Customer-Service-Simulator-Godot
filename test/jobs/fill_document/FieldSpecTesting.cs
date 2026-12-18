@@ -174,7 +174,7 @@ public class FieldSpecTesting
 
     // ---- Comparison ----
     // Deliberately not pinned, open for the content pass: whether spacing inside digit fields ("555 010 203"
-    // vs "555010203") or diacritics should be ignored
+    // vs "555010203") should be ignored
 
     [TestCase("  Ana Torres  ", "ANA TORRES")]
     [TestCase("12   Elm\t\tStreet", "12 ELM STREET")]
@@ -194,10 +194,29 @@ public class FieldSpecTesting
         AssertThat(UnderCulture("tr-TR", () => FieldSpec.Normalize("city"))).IsEqual("CITY");
     }
 
+    // Accents are never required (pools are written without them, as an old accounting system would), so a
+    // player who types them anyway is not penalised; Ñ is a letter of its own in Spanish, not an accented N.
+    // The decomposed inputs are what some input methods produce: a base letter followed by a combining mark
+    [TestCase("Martínez", "MARTINEZ")]
+    [TestCase("àéîõü", "AEIOU")]
+    [TestCase("Barça", "BARCA")]
+    [TestCase("Martínez", "MARTINEZ")]
+    [TestCase("Muñoz", "MUÑOZ")]
+    [TestCase("MUÑOZ", "MUÑOZ")]
+    [TestCase("Muñoz", "MUÑOZ")]
+    public void NormalizeDropsDiacriticsExceptOnEnye(string value, string expected)
+    {
+        AssertThat(FieldSpec.Normalize(value)).IsEqual(expected);
+    }
+
     [TestCase("Ana Torres", "Ana Torres", true)]
     [TestCase("Ana Torres", "  ana   TORRES ", true)]
     [TestCase("Ana Torres", "Ana Torre", false)]
     [TestCase("Ana Torres", "", false)]
+    [TestCase("Ramon y Cajal", "Ramón y Cajal", true)]
+    [TestCase("Logroño", "logroño", true)]
+    [TestCase("Muñoz", "Munoz", false)]
+    [TestCase("Nuñez", "Ñuñez", false)]
     public void MatchesComparesNormalizedValues(string expected, string input, bool matches)
     {
         AssertThat(FieldSpec.Matches(expected, input)).IsEqual(matches);

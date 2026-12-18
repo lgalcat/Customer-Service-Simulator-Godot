@@ -132,13 +132,18 @@ public partial class FieldSpec : Resource
 
     /// <summary>
     /// The form two values are compared in: surrounding whitespace trimmed, inner whitespace runs
-    /// collapsed to one space, upper-cased (invariant).
+    /// collapsed to one space, upper-cased (invariant), and diacritics dropped (<c>Á</c>, <c>Ü</c>,
+    /// <c>Ç</c>... become their base letter) except on <c>Ñ</c>, which is a letter of its own in Spanish:
+    /// <c>Ñ</c> and <c>N</c> stay different.
     /// </summary>
     public static string Normalize(string value)
     {
-        var normalized = new StringBuilder(value.Length);
+        // Composed first, so an Ñ typed as N + combining tilde is the same single character as a
+        // precomposed one, and survives the folding below
+        string composed = value.Normalize(NormalizationForm.FormC);
+        var normalized = new StringBuilder(composed.Length);
         bool pendingSpace = false;
-        foreach (char symbol in value.Trim())
+        foreach (char symbol in composed.Trim())
         {
             if (char.IsWhiteSpace(symbol))
             {
@@ -147,8 +152,22 @@ public partial class FieldSpec : Resource
             }
             if (pendingSpace) { normalized.Append(' '); }
             pendingSpace = false;
-            normalized.Append(char.ToUpperInvariant(symbol));
+            AppendFolded(normalized, char.ToUpperInvariant(symbol));
         }
         return normalized.ToString();
+    }
+
+    // Appends the letter without its diacritics (its decomposed form minus the combining marks), Ñ excepted
+    private static void AppendFolded(StringBuilder target, char symbol)
+    {
+        if (symbol == 'Ñ')
+        {
+            target.Append(symbol);
+            return;
+        }
+        foreach (char part in symbol.ToString().Normalize(NormalizationForm.FormD))
+        {
+            if (CharUnicodeInfo.GetUnicodeCategory(part) != UnicodeCategory.NonSpacingMark) { target.Append(part); }
+        }
     }
 }

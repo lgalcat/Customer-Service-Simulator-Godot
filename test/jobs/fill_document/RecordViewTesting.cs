@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using Godot;
 using GdUnit4;
@@ -10,11 +11,12 @@ using static FillDocumentTestKit;
 [RequireGodotRuntime]
 public class RecordViewTesting
 {
-    private static DocumentRecord Record(params (string Key, string Label, string Value)[] fields) =>
-        DocumentRecord.Generate(fields.Select(field => Spec(field.Key, field.Label, field.Value)));
+    private static IReadOnlyList<DocumentRecord.Entry> Record(params (string Key, string Label, string Value)[] fields) =>
+        DocumentRecord.Generate(fields.Select(field => Spec(field.Key, field.Label, field.Value))).Entries;
 
+    // Neither alphabetical by caption nor by key: the order is the caller's (the job shuffles it)
     [TestCase]
-    public void ShowListsEveryFieldInOrder()
+    public void ShowListsEveryEntryInTheOrderGiven()
     {
         RecordView view = AutoFree(BuildRecordView())!;
 

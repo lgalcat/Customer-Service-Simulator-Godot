@@ -80,13 +80,46 @@ public class FillDocumentBehaviourTesting : JobTesting
         }
     }
 
-    // Every blank can be looked up
+    // Every blank can be looked up. Compared sorted: the monitor's order is its own (cases below), and
+    // ContainsExactlyInAnyOrder would not catch a row listed twice
     [TestCase]
     public void TheMonitorListsEveryLineOfTheForm()
     {
         Play play = Start();
 
-        AssertThat(MonitorRows(play.Monitor).Select(row => row.Caption)).ContainsExactly(play.Document.Lines.Select(CaptionOf).ToArray());
+        AssertThat(MonitorRows(play.Monitor).Select(row => row.Caption).Order()).ContainsExactly(play.Document.Lines.Select(CaptionOf).Order().ToArray());
+    }
+
+    // The captions as the monitor lists them and as the form lists them, for a job set up out of the tree
+    private (string[] Monitor, string[] Form) CaptionOrders(Action<Job>? configure = null)
+    {
+        Job job = CreateJob();
+        configure?.Invoke(job);
+        job.Setup(1);
+        string[] monitor = MonitorRows(Descendants<RecordView>(job).Single()).Select(row => row.Caption).ToArray();
+        string[] form = Descendants<DocumentView>(job).Single().Lines.Select(CaptionOf).ToArray();
+        job.Free();
+        return (monitor, form);
+    }
+
+    // A blank can't be filled by reading the row at its height: the monitor's order is drawn per job, so it
+    // isn't the form's order, nor any other fixed one (with today's 8 lines, 20 jobs all drawing the same
+    // order is a ~1e-87 event)
+    [TestCase]
+    public void TheMonitorsOrderChangesFromJobToJob()
+    {
+        var orders = new HashSet<string>();
+        for (int i = 0; i < 20; i++) { orders.Add(string.Join("|", CaptionOrders().Monitor)); }
+
+        AssertThat(orders.Count).OverrideFailureMessage($"Every job listed the monitor as {orders.First()}").IsGreater(1);
+    }
+
+    [TestCase]
+    public void WithShufflingOffTheMonitorFollowsTheForm()
+    {
+        (string[] monitor, string[] form) = CaptionOrders(job => job.Set("_shuffleMonitor", false));
+
+        AssertThat(monitor).ContainsExactly(form);
     }
 
     // ---- How many blanks (placeholder balance: only its shape is pinned) ----

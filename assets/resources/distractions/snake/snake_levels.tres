@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://d4l1kg6x0cf1f" path="res://assets/scripts/distractions/snake/SnakeLevelEntry.cs" id="2_entry"]
 [ext_resource type="Resource" path="res://assets/resources/distractions/snake/snake_level_small.tres" id="3_small"]
 [ext_resource type="Resource" path="res://assets/resources/distractions/snake/snake_level_standard.tres" id="4_standard"]
-[ext_resource type="Resource" path="res://assets/resources/distractions/snake/snake_level_fast.tres" id="5_fast"]
+[ext_resource type="Resource" uid="uid://b1wjgwkdxvy11" path="res://assets/resources/distractions/snake/snake_level_fast.tres" id="5_fast"]
 [ext_resource type="Resource" path="res://assets/resources/distractions/snake/snake_level_large.tres" id="6_large"]
 
 [sub_resource type="Resource" id="Resource_small"]

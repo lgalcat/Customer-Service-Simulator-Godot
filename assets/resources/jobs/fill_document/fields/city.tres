@@ -7,4 +7,4 @@ script = ExtResource("1_spec")
 Key = &"city"
 Label = "Ciudad"
 MaxLength = 16
-Values = Array[String](["Ashford", "Bellmoor", "Carrow", "Dunmere", "Eastwick", "Fairhaven", "Glenbrook", "Holloway", "Ivydale", "Kingsbay", "Larkfield", "Marston", "Northfield", "Oakridge", "Pinehurst", "Redcliff", "Stonebridge", "Thornbury", "Westmoor", "Yarrow"])
+Values = Array[String](["Madrid", "Barcelona", "Valencia", "Sevilla", "Zaragoza", "Malaga", "Murcia", "Bilbao", "Alicante", "Cordoba", "Valladolid", "Vigo", "Gijon", "Granada", "Oviedo", "Pamplona", "Santander", "Salamanca", "Burgos", "Logroño", "Badajoz", "Caceres", "Toledo", "Cuenca", "Albacete", "Almeria", "Huelva", "Jaen", "Cadiz", "Leon", "Zamora", "Teruel", "Lugo", "Ourense", "Tarragona", "Getafe", "Mostoles", "Elche", "Ponferrada", "Talavera", "Donostia", "Vitoria-Gasteiz", "A Coruña", "Girona", "Lleida", "Sant Cugat", "L'Hospitalet", "Xativa", "Andorra la Vella", "Oporto"])

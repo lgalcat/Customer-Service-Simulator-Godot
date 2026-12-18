@@ -11,6 +11,9 @@ using Godot;
 /// its two parts: the <see cref="DocumentView"/> (placed at the screen's <c>DocumentAnchor</c>) and
 /// the <see cref="RecordView"/> (at <c>MonitorAnchor</c>). It touches no resident device, so there
 /// is nothing to restore when it ends.</para>
+/// <para>The monitor lists the record's fields in a random order, drawn once per job, rather than the
+/// form's line order: the player has to find a blank's caption on the monitor, not just read the row at
+/// the same height.</para>
 /// </summary>
 public partial class FillDocumentJob : Job
 {
@@ -26,6 +29,10 @@ public partial class FillDocumentJob : Job
     // Seconds the approved form stays on the desk before the job completes (and its parts are taken
     // away); 0 completes immediately
     [Export] private float _completionDelay = 0.6f;
+
+    // [18/12/2026] Under evaluation in playtesting: on, the monitor lists the fields in a random order; off,
+    // in the form's line order (where each blank's value sits at the same height as the blank)
+    [Export] private bool _shuffleMonitor = true;
 
     private DocumentView? _document;
     private RecordView? _recordView;
@@ -47,7 +54,10 @@ public partial class FillDocumentJob : Job
         HashSet<string> blanks = PickBlanks(_record, difficulty);
 
         _document.Show(_record, blanks);
-        _recordView!.Show(_record);
+
+        DocumentRecord.Entry[] listing = _record.Entries.ToArray();
+        if (_shuffleMonitor) { Shuffle(listing); }
+        _recordView!.Show(listing);
     }
 
     private void ResolveParts()
@@ -62,18 +72,24 @@ public partial class FillDocumentJob : Job
         }
     }
 
-    // A uniformly random subset of the record's fields, via a partial Fisher-Yates shuffle
+    // A uniformly random subset of the record's fields: the first 'count' of a shuffle
     private HashSet<string> PickBlanks(DocumentRecord record, int difficulty)
     {
         string[] keys = record.Entries.Select(entry => entry.Spec.Key.ToString()).ToArray();
         int count = Math.Clamp(_minBlanks + (difficulty - 1) * _blanksPerDifficulty, 1, keys.Length);
 
-        for (int i = 0; i < count; i++)
-        {
-            int pick = GD.RandRange(i, keys.Length - 1);
-            (keys[i], keys[pick]) = (keys[pick], keys[i]);
-        }
+        Shuffle(keys);
         return keys.Take(count).ToHashSet();
+    }
+
+    // Fisher-Yates, in place: every order equally likely
+    private static void Shuffle<T>(T[] items)
+    {
+        for (int i = items.Length - 1; i > 0; i--)
+        {
+            int pick = GD.RandRange(0, i);
+            (items[i], items[pick]) = (items[pick], items[i]);
+        }
     }
 
     protected override void OnAttached()
